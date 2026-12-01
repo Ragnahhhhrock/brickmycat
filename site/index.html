@@ -145,6 +145,8 @@
         <p>JPG, PNG, HEIC or WebP, up to 50 MB. Your photo stays private.</p>
         <label class="btn btn-secondary" for="file-input" data-track="upload_browse">Choose a photo</label>
         <input id="file-input" type="file" multiple accept=".jpg,.jpeg,.png,.heic,.heif,.webp,image/*" hidden>
+        <p class="err" id="upload-err" role="alert" aria-live="polite" hidden></p>
+        <ul class="file-list" id="file-list" aria-label="Selected photos"></ul>
         <button class="btn btn-primary" id="upload-continue" type="button" hidden data-open="project" data-track="upload_continue">Continue to your details</button>
       </div>
       <div class="accepts">
@@ -330,6 +332,7 @@
     <div class="pj-step" data-step="details">
       <div class="eyebrow">Start your portrait</div>
       <h2 id="pj-title">Tell us about your cat</h2>
+      <p id="pj-files-summary" style="font-size:14px"></p>
       <div class="field"><label for="pj-name">Your name</label><input id="pj-name" name="name" autocomplete="name" required maxlength="100"></div>
       <div class="field"><label for="pj-email">Email</label><input id="pj-email" name="email" type="email" autocomplete="email" required maxlength="200" placeholder="you@example.com"></div>
       <div class="field-pair">
@@ -358,6 +361,7 @@
     </div>
     <div class="pj-step" data-step="error" hidden>
       <h2>That didn’t upload</h2>
+      <p id="pj-error-text" class="err"></p>
       <button class="btn btn-primary" type="button" id="pj-retry" data-track="upload_retry">Try again</button>
       <p style="font-size:13px">Still stuck? Send your files through the <a href="#contact">contact form</a>.</p>
     </div>

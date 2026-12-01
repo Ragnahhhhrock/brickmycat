@@ -262,7 +262,9 @@
   // ------------------------------------------------------------------ Upload (concierge projects)
   // Files are listed here, then sent to /api/projects (Cloudflare R2) once the customer adds their details.
   var LIMITS = { files: 25, fileBytes: 50 * 1024 * 1024, totalBytes: 300 * 1024 * 1024 };
-  var OK_EXT = /\.(pdf|dwg|dxf|skp|ifc|rvt|jpe?g|png|heic|heif|webp|tiff?|zip)$/i;
+  var OK_EXT = /\.(jpe?g|png|heic|heif|webp)$/i;
+  var OK_MIME = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/heic': 'heic', 'image/heif': 'heif' };
+  var MIN_SIDE = 300;
   var dz = document.getElementById('dropzone'), input = document.getElementById('file-input'), list = document.getElementById('file-list'), cont = document.getElementById('upload-continue'), upErr = document.getElementById('upload-err');
   var files = [], product = null;
   function kind(f) {
@@ -291,17 +293,40 @@
       rm.addEventListener('click', function () { files.splice(i, 1); render(); track('upload_file_removed', { kind: kind(f) }); });
       li.append(k, nm, sz, rm); list.appendChild(li);
     });
-    var p = problems(); upErr.textContent = p; upErr.hidden = !p;
+    var p = problems(); if (p || !upErr.textContent || files.length) showUpErr(p);
     cont.hidden = files.length === 0; cont.disabled = !!p;
+  }
+  function showUpErr(msg) { upErr.textContent = msg; upErr.hidden = !msg; }
+  // Camera-roll picks can arrive with no extension (the server needs one), so name them from their type.
+  function normalise(f) {
+    if (OK_EXT.test(f.name)) return f;
+    var ext = OK_MIME[(f.type || '').toLowerCase()];
+    return ext ? new File([f], (f.name || 'photo').replace(/\.[^.]*$/, '') + '.' + ext, { type: f.type }) : null;
+  }
+  // Returns a message if the photo can't be used, or '' if it looks fine. HEIC can't be decoded in most browsers, so it's accepted as is.
+  function checkPhoto(f) {
+    return new Promise(function (resolve) {
+      if (f.size < 10 * 1024) return resolve('is too small to use. Please choose the original photo.');
+      if (!/^image\/(jpeg|png|webp)$/i.test(f.type)) return resolve('');
+      var url = URL.createObjectURL(f), im = new Image();
+      im.onload = function () { URL.revokeObjectURL(url); resolve(Math.min(im.naturalWidth, im.naturalHeight) < MIN_SIDE ? 'is too small (at least ' + MIN_SIDE + ' px on the short side, please).' : ''); };
+      im.onerror = function () { URL.revokeObjectURL(url); resolve('couldn’t be opened. Try a different photo.'); };
+      im.src = url;
+    });
   }
   function add(fl) {
     var arr = Array.prototype.slice.call(fl || []); if (!arr.length) return;
-    var bad = arr.filter(function (f) { return !OK_EXT.test(f.name); });
-    arr = arr.filter(function (f) { return OK_EXT.test(f.name); });
-    files = files.concat(arr); render();
-    if (bad.length) { upErr.textContent = bad.map(function (f) { return f.name; }).join(', ') + ': send PDF, CAD (DWG, DXF, SKP, IFC, RVT), ZIP or image files.'; upErr.hidden = false; track('upload_rejected', { count: bad.length, reason: 'type' }); }
-    var kinds = {}; arr.forEach(function (f) { kinds[kind(f)] = (kinds[kind(f)] || 0) + 1; });
-    if (arr.length) track('upload_files_added', { count: arr.length, plans: kinds.Plan || 0, cad: kinds.CAD || 0, photos: kinds.Photo || 0, mb: Math.round(arr.reduce(function (s, f) { return s + f.size; }, 0) / 1e5) / 10 });
+    showUpErr('Checking your photo…');
+    var bad = [], ok = [];
+    Promise.all(arr.map(function (orig) {
+      var f = normalise(orig);
+      if (!f) { bad.push(orig.name + ' isn’t a photo. Please choose a JPG, PNG, HEIC or WebP image of your cat.'); return; }
+      return checkPhoto(f).then(function (why) { if (why) bad.push(f.name + ' ' + why); else ok.push(f); });
+    })).then(function () {
+      files = files.concat(ok); render();
+      if (bad.length) { showUpErr(bad.join(' ')); track('upload_rejected', { count: bad.length, reason: 'type_or_quality' }); }
+      if (ok.length) track('upload_files_added', { count: ok.length, photos: ok.length, mb: Math.round(ok.reduce(function (s, f) { return s + f.size; }, 0) / 1e5) / 10 });
+    }).catch(function () { showUpErr('Sorry, we couldn’t read that photo. Please try another one.'); });
   }
   input.addEventListener('change', function () { add(input.files); input.value = ''; });
   ['dragenter', 'dragover'].forEach(function (t) { dz.addEventListener(t, function (e) { e.preventDefault(); dz.classList.add('drag'); }); });
