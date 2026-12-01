@@ -11,7 +11,7 @@ Env:  FAL_KEY       required
 import base64, json, mimetypes, os, sys, time, urllib.request, urllib.error
 
 QUEUE = 'https://queue.fal.run/'
-MODELS = {'trellis': 'fal-ai/trellis/multi', 'hunyuan': 'fal-ai/hunyuan3d/v2/multi-view/turbo'}
+MODELS = {'trellis': 'fal-ai/trellis/multi', 'trellis2': 'fal-ai/trellis-2', 'hunyuan': 'fal-ai/hunyuan3d/v2/multi-view/turbo'}
 
 
 def data_uri(path):
@@ -54,6 +54,8 @@ def cutout(path, key):
 
 def payload(model, images, key):
     uris = [cutout(p, key) for p in images[:4]]
+    if model == 'trellis2':
+        return {'image_url': uris[0], 'resolution': int(os.environ.get('FAL_RES', 512)), 'texture_size': 1024}
     if model == 'trellis':
         return {'image_urls': uris, 'texture_size': 1024, 'mesh_simplify': 0.95}
     if len(uris) < 3: raise SystemExit('hunyuan needs 3 photos: front, back, left')
@@ -76,10 +78,11 @@ def main():
         if time.time() - t0 > 1200: raise SystemExit('fal timed out: ' + job['request_id'])
         time.sleep(5)
     res = call('GET', job['response_url'], key)
-    url = res['model_mesh']['url']
+    mesh = res.get('model_mesh') or res['model_glb']
+    url = mesh['url']
     urllib.request.urlretrieve(url, out)
     json.dump({'model': endpoint, 'request_id': job['request_id'], 'url': url}, open(os.path.splitext(out)[0] + '.fal.json', 'w'), indent=1)
-    print('saved', out, '(%s)' % res['model_mesh'].get('content_type'))
+    print('saved', out, '(%s)' % mesh.get('content_type'))
 
 
 if __name__ == '__main__':
