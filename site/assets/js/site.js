@@ -367,9 +367,7 @@
     ['name', 'email', 'phone', 'postcode', 'product', 'notes'].forEach(function (k) { d[k] = String(fd.get(k) || '').trim(); });
     d.consent = !!fd.get('consent');
     pf.querySelector('[data-step=details] .err').hidden = true;
-    if (!d.name) return pjFail('Please add your name.', 'missing_name');
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) return pjFail('Enter a valid email address so we can send your preview.', d.email ? 'invalid_email' : 'missing_email');
-    if (d.postcode && !/^\d{4}$/.test(d.postcode)) return pjFail('Enter a 4-digit postcode, or leave it blank.', 'invalid_postcode');
     if (!d.consent) return pjFail('Please confirm you have permission to use these photos.', 'missing_consent');
     if (!files.length) return pjFail('Add at least one file first.', 'no_files');
     pjDetails = d; upload();
@@ -403,7 +401,7 @@
       track('generate_lead', { lead_source: 'upload-' + d.product });
       // if the site can't email yet, let us know through the contact form service
       if (!r.notified) fetch('https://formsubmit.co/ajax/contact@brickmycat.com', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ _subject: 'New project: ' + d.name + ' (' + files.length + ' files)', _template: 'table', _captcha: 'false', _replyto: d.email,
+        body: JSON.stringify({ _subject: 'New project: ' + (d.name || d.email) + ' (' + files.length + ' files)', _template: 'table', _captcha: 'false', _replyto: d.email,
           name: d.name, email: d.email, phone: d.phone, postcode: d.postcode, product: d.product, notes: d.notes, files: files.map(function (f) { return f.name; }).join(', '),
           admin: location.origin + '/admin/#project=' + project.id }) }).catch(function () {});
       files = []; render();
