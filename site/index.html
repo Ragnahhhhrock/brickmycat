@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Brick My Cat: your cat, built in bricks</title>
-<meta name="description" content="Upload a few photos of your cat. We turn them into a custom brick model with a step-by-step instruction book, a full parts list, and every part delivered to your door if you want it.">
+<title>Brick My Cat: a brick portrait of your cat</title>
+<meta name="description" content="Upload a photo of your cat. We turn it into a 38 cm brick portrait with a step-by-step build guide and a full parts list, and we can post you every brick.">
 <link rel="canonical" href="https://brickmycat.com/">
 <meta name="theme-color" content="#F4EFE6" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141A2A" media="(prefers-color-scheme: dark)">
@@ -17,20 +17,20 @@
 <meta property="og:site_name" content="Brick My Cat">
 <meta property="og:url" content="https://brickmycat.com/">
 <meta property="og:title" content="Your cat, in bricks">
-<meta property="og:description" content="Upload a few photos of your cat. We design the model, list every part and ship the bricks to your door.">
+<meta property="og:description" content="Upload a photo of your cat. We design a 38 cm brick portrait, list every part and ship the bricks to your door.">
 <meta property="og:image" content="https://brickmycat.com/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A ginger tabby cat built from plastic bricks.">
+<meta property="og:image:alt" content="A cat portrait built from flat brick tiles.">
 <meta property="og:locale" content="en_AU">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Your cat, in bricks">
-<meta name="twitter:description" content="Cat photos in. Instructions, a parts list and every brick out.">
+<meta name="twitter:description" content="One cat photo in. A build guide, a parts list and every brick out.">
 <meta name="twitter:image" content="https://brickmycat.com/twitter-card.png">
 <link rel="preload" href="assets/fonts/bricolage-grotesque-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/figtree-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/img/cat-hero.jpg" as="image" fetchpriority="high">
-<link rel="stylesheet" href="assets/css/site.css?v=66dc6c2b">
+<link rel="preload" href="assets/img/portrait-hero.jpg" as="image" fetchpriority="high">
+<link rel="stylesheet" href="assets/css/site.css?v=portrait1">
 <!-- Analytics: add the Brick My Cat GA4 tag here (site.js sends events to window.gtag when present; see TRACKING.md). -->
 </head>
 <body>
@@ -54,7 +54,7 @@
     </a>
     <nav class="main-nav" id="main-nav" aria-label="Main">
       <a href="#how" data-track="nav_click" data-track-target="how">How it works</a>
-      <a href="#example" data-track="nav_click" data-track-target="example">Example</a>
+      <a href="#example" data-track="nav_click" data-track-target="example">Examples</a>
       <a href="#pricing" data-track="nav_click" data-track-target="pricing">Pricing</a>
       <a href="#gift" data-track="nav_click" data-track-target="gift">Gifts</a>
       <a href="#faq" data-track="nav_click" data-track-target="faq">FAQ</a>
@@ -75,18 +75,18 @@
 <section class="hero" data-section="hero">
   <div class="wrap hero-grid">
     <div>
-      <div class="eyebrow">Custom brick models of real cats</div>
+      <div class="eyebrow">A brick portrait of your cat</div>
       <h1>Your cat, <span class="accent">in bricks.</span></h1>
-      <p class="lead">Send us a few photos of your cat. We turn them into a brick model with their colours and markings, then give you a step-by-step instruction book and a parts list you can order from. Or we ship every brick to your door.</p>
+      <p class="lead">Send us a photo of your cat. We turn it into a flat 38 cm brick portrait built from real tiles, with a step-by-step build guide and a parts list you can order from. Or we post you every brick.</p>
       <div class="hero-ctas">
-        <a class="btn btn-primary" href="#upload" data-track="cta_upload" data-track-position="hero"><span class="studs" aria-hidden="true"><i></i><i></i></span>Upload cat photos</a>
-        <a class="btn btn-secondary" href="/model/" data-track="cta_open_demo" data-track-position="hero">Explore an example in 3D</a>
+        <a class="btn btn-primary" href="#upload" data-track="cta_upload" data-track-position="hero"><span class="studs" aria-hidden="true"><i></i><i></i></span>Upload a cat photo</a>
+        <a class="btn btn-secondary" href="#example" data-track="cta_see_examples" data-track-position="hero">See examples</a>
       </div>
-      <div class="hero-note"><span>1 to 4 photos</span><span>Preview before you pay</span><span>Small, Medium or Large</span></div>
+      <div class="hero-note"><span>One photo is enough</span><span>Preview before you pay</span><span>48 &times; 48 studs, 38 cm square</span></div>
     </div>
     <div>
-      <figure class="hero-video hero-photo"><img src="assets/img/cat-hero.jpg" alt="A ginger tabby cat with a white chest, green eyes and a pink nose, built from plastic bricks on a grey base." width="1016" height="1122"></figure>
-      <div class="compare-caption"><span>Example: a ginger tabby, Large size</span><a href="/model/" data-track="cta_open_demo" data-track-position="hero-image">Build it layer by layer in 3D</a></div>
+      <figure class="hero-video hero-photo"><img src="assets/img/portrait-hero.jpg" alt="A grey and white cat shown as a brick portrait: round tiles on a dark red background." width="1000" height="1000"></figure>
+      <div class="compare-caption"><span>Example: a grey and white cat, built from 366 pieces</span><a href="#example" data-track="cta_see_examples" data-track-position="hero-image">See the photo it came from</a></div>
     </div>
   </div>
 </section>
@@ -102,15 +102,15 @@
 </svg>
 
 <!-- EXAMPLE STATS -->
-<section class="stats" data-section="stats" aria-label="Example build">
+<section class="stats" data-section="stats" aria-label="The portrait">
   <div class="wrap">
     <div class="stats-row">
-      <div class="stat"><b class="mono">2,828</b><span>pieces in the Large build</span></div>
-      <div class="stat"><b class="mono">31 cm</b><span>tall, sitting on its own base</span></div>
-      <div class="stat"><b class="mono">3</b><span>instruction books, one layer per step</span></div>
-      <div class="stat"><b class="mono">3</b><span>sizes, from about 500 pieces</span></div>
+      <div class="stat"><b class="mono">38 cm</b><span>square: 48 &times; 48 studs</span></div>
+      <div class="stat"><b class="mono">~370</b><span>pieces for a typical cat</span></div>
+      <div class="stat"><b class="mono">9</b><span>guide pages, one 16 &times; 16 square each</span></div>
+      <div class="stat"><b class="mono">3&ndash;5 h</b><span>to build</span></div>
     </div>
-    <p class="stats-note">The example cat in the picture above.</p>
+    <p class="stats-note">Numbers from the example cat in the picture above. Yours depends on its markings.</p>
   </div>
 </section>
 
@@ -119,13 +119,13 @@
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">How it works</div>
-      <h2>From cat photos to a finished model in four steps</h2>
+      <h2>From cat photo to finished portrait in four steps</h2>
     </div>
     <ol class="steps">
-      <li class="step"><span class="num">1</span><h3>Send us your cat</h3><p>Upload 1 to 4 photos of your cat in the same pose: front, side and back if you can.</p></li>
-      <li class="step"><span class="num">2</span><h3>We model them in 3D</h3><p>We build a 3D model of your cat from the photos, with their real fur colours and markings.</p></li>
-      <li class="step"><span class="num">3</span><h3>See them in bricks</h3><p>We turn the model into bricks in three sizes. Check the preview, piece count and price before you pay.</p></li>
-      <li class="step"><span class="num">4</span><h3>Build it</h3><p>Download the instruction books and parts list and order the parts yourself, or we send you every brick.</p></li>
+      <li class="step"><span class="num">1</span><h3>Send us a photo</h3><p>Upload one clear photo of your cat. Face and chest in good light work best.</p></li>
+      <li class="step"><span class="num">2</span><h3>We cut out your cat</h3><p>We remove the background and shrink your cat onto a 48 &times; 48 grid, using only the brick colours it really needs.</p></li>
+      <li class="step"><span class="num">3</span><h3>See it in bricks</h3><p>Check the preview, the piece count and the price before you pay anything.</p></li>
+      <li class="step"><span class="num">4</span><h3>Build it</h3><p>Download the build guide and parts list and order the parts yourself, or we send you every tile.</p></li>
     </ol>
   </div>
 </section>
@@ -135,45 +135,48 @@
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Start your build</div>
-      <h2>Upload your cat photos</h2>
-      <p class="lead">The best photos show the whole cat, in good light, against a plain background. A sitting or curled-up loaf pose works best.</p>
+      <h2>Upload a photo of your cat</h2>
+      <p class="lead">One photo is enough. Pick one where your cat is sharp and well lit, and the markings on the face and chest are easy to see.</p>
     </div>
     <div class="upload-grid">
       <div class="dropzone" id="dropzone">
         <img class="dz-icon" src="assets/img/mark.svg" alt="" width="110" height="136">
-        <h3>Drop your photos here</h3>
-        <p>JPG, PNG, HEIC or WebP. Up to 12 photos, 50 MB each. Your photos stay private.</p>
-        <label class="btn btn-secondary" for="file-input" data-track="upload_browse">Choose photos</label>
+        <h3>Drop your photo here</h3>
+        <p>JPG, PNG, HEIC or WebP, up to 50 MB. Your photo stays private.</p>
+        <label class="btn btn-secondary" for="file-input" data-track="upload_browse">Choose a photo</label>
         <input id="file-input" type="file" multiple accept=".jpg,.jpeg,.png,.heic,.heif,.webp,image/*" hidden>
         <button class="btn btn-primary" id="upload-continue" type="button" hidden data-open="project" data-track="upload_continue">Continue to your details</button>
       </div>
       <div class="accepts">
-        <div class="accept"><span class="ic" style="background:#F08A24"><svg width="24" height="24"><use href="#i-photo"/></svg></span><div><h3>Front</h3><p>Face on, at your cat’s eye level. This one sets the face, eyes and nose.</p><div class="fmt">Most important</div></div></div>
-        <div class="accept"><span class="ic" style="background:#6C6E68"><svg width="24" height="24"><use href="#i-photo"/></svg></span><div><h3>Side</h3><p>The whole cat side-on, tail included, so we get the body shape right.</p><div class="fmt">Recommended</div></div></div>
-        <div class="accept"><span class="ic" style="background:#AA7D55"><svg width="24" height="24"><use href="#i-photo"/></svg></span><div><h3>Three-quarter</h3><p>Halfway between front and side. Helps with ears and markings.</p><div class="fmt">Nice to have</div></div></div>
-        <div class="accept"><span class="ic" style="background:#1B2A34"><svg width="24" height="24"><use href="#i-photo"/></svg></span><div><h3>Back</h3><p>Shows the stripes, patches and tail colour on the back.</p><div class="fmt">Nice to have</div></div></div>
+        <div class="accept"><span class="ic" style="background:#F08A24"><svg width="24" height="24"><use href="#i-photo"/></svg></span><div><h3>Show the whole face</h3><p>Eyes, nose and ears in frame, facing the camera or turned a little. Close-ups and head-and-chest shots work well.</p><div class="fmt">Most important</div></div></div>
+        <div class="accept"><span class="ic" style="background:#6C6E68"><svg width="24" height="24"><use href="#i-photo"/></svg></span><div><h3>Good, even light</h3><p>Daylight beats flash. Avoid dark rooms and glowing eyes.</p><div class="fmt">Recommended</div></div></div>
+        <div class="accept"><span class="ic" style="background:#AA7D55"><svg width="24" height="24"><use href="#i-photo"/></svg></span><div><h3>One cat, in focus</h3><p>Just your cat in the foreground. We remove the background for you, but a busy one can confuse it.</p><div class="fmt">Recommended</div></div></div>
+        <div class="accept"><span class="ic" style="background:#1B2A34"><svg width="24" height="24"><use href="#i-photo"/></svg></span><div><h3>Strong markings help</h3><p>A white chest, a blaze, patches or stripes come through well. Very fluffy or very dark cats lose some fine detail.</p><div class="fmt">Good to know</div></div></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- EXAMPLE / WHAT YOU GET -->
+<!-- EXAMPLES -->
 <section class="section" id="example" data-section="example">
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">See it before you buy it</div>
-      <h2>Three sizes of every cat</h2>
-      <p class="lead">Every cat comes in Small, Medium and Large. Bigger cats aren’t just scaled up: they have more detail, from stripes to the shape of the ears.</p>
+      <h2>Photo in, brick portrait out</h2>
+      <p class="lead">These are real examples, built with the same process as yours. Every portrait is 48 &times; 48 studs and 38 cm square.</p>
     </div>
     <div class="features">
-      <article class="feature third"><figure><img src="assets/img/tier-basic.jpg" alt="The example cat as a Small build, about 12 cm tall." loading="lazy" width="1200" height="762"></figure>
-        <div class="body"><h3>Small</h3><p>About 12 cm tall and roughly 500 pieces. Builds in an afternoon.</p></div></article>
-      <article class="feature third"><figure><img src="assets/img/tier-intermediate.jpg" alt="The example cat as a Medium build, about 20 cm tall." loading="lazy" width="1200" height="762"></figure>
-        <div class="body"><h3>Medium</h3><p>About 20 cm tall and roughly 1,400 pieces. Markings, eyes and nose come through clearly.</p></div></article>
-      <article class="feature third"><figure><img src="assets/img/tier-advanced.jpg" alt="The example cat as a Large build, about 30 cm tall." loading="lazy" width="1200" height="762"></figure>
-        <div class="body"><h3>Large</h3><p>About 30 cm tall and roughly 2,800 pieces. The best likeness.</p></div></article>
+      <article class="feature half"><figure><img src="assets/img/photo-couch.jpg" alt="The original photo: a grey and white cat lying on a sofa." loading="lazy" width="800" height="1067"></figure>
+        <div class="body"><h3>The photo</h3><p>A phone photo taken indoors, with another cat in the background.</p></div></article>
+      <article class="feature half"><figure><img src="assets/img/portrait-hero.jpg" alt="The same cat as a brick portrait on a dark red background." loading="lazy" width="1000" height="1000"></figure>
+        <div class="body"><h3>The portrait</h3><p>366 pieces in five colours. The other cat is removed automatically.</p></div></article>
     </div>
-    <div class="hero-ctas"><a class="btn btn-primary" href="/model/" data-track="cta_open_demo" data-track-position="example">Open the example cat in 3D</a><span class="form-note">Turn it, switch sizes and step through every layer. Works on phones too.</span></div>
+    <div class="features">
+      <article class="feature half"><figure><img src="assets/img/photo-chair.jpg" alt="A grey and white cat sitting on a garden chair, looking down." loading="lazy" width="800" height="1067"></figure>
+        <div class="body"><h3>Another photo</h3><p>A sitting cat with a white chest, on a garden chair.</p></div></article>
+      <article class="feature half"><figure><img src="assets/img/portrait-chair.jpg" alt="The sitting cat as a brick portrait." loading="lazy" width="800" height="800"></figure>
+        <div class="body"><h3>Another portrait</h3><p>The grey patches and white chest read clearly, even from across a room.</p></div></article>
+    </div>
   </div>
 </section>
 
@@ -181,17 +184,17 @@
   <div class="wrap box-grid">
     <div>
       <div class="eyebrow">What you get</div>
-      <h2 style="font-size:clamp(32px,4.4vw,48px);line-height:1.04;font-weight:800;letter-spacing:-.025em;margin-top:12px">Everything to build your cat</h2>
+      <h2 style="font-size:clamp(32px,4.4vw,48px);line-height:1.04;font-weight:800;letter-spacing:-.025em;margin-top:12px">Everything to build your portrait</h2>
       <ul class="box-list">
-        <li><span class="dot" style="background:#F08A24;--dc:#F08A24"></span><div><b>Instruction books (PDF)</b><span>One layer per step, new parts highlighted, with a parts callout on every page.</span></div></li>
+        <li><span class="dot" style="background:#F08A24;--dc:#F08A24"></span><div><b>Build guide (PDF)</b><span>Nine pages, one 16 &times; 16 square each. Every cell is colour-coded with a letter, so you can place tiles without guessing.</span></div></li>
         <li><span class="dot" style="background:#6C6E68;--dc:#6C6E68"></span><div><b>A complete parts list</b><span>Every part with its number, colour and quantity, as a CSV and a BrickLink wanted list you can upload and order from.</span></div></li>
-        <li><span class="dot" style="background:#AA7D55;--dc:#AA7D55"></span><div><b>Built to stand up</b><span>Every part connects to the base, and the inside is hollow where it can be, to save parts.</span></div></li>
-        <li><span class="dot" style="background:#E89BB8;--dc:#E89BB8"></span><div><b>Or the whole kit</b><span>Prefer not to hunt for parts? We bag every brick in build order and post it with printed books.</span></div></li>
+        <li><span class="dot" style="background:#AA7D55;--dc:#AA7D55"></span><div><b>Flat, smooth and simple</b><span>Tiles sit on four grey baseplates with no studs showing. Same-colour runs use longer tiles, so there are fewer parts to place.</span></div></li>
+        <li><span class="dot" style="background:#E89BB8;--dc:#E89BB8"></span><div><b>Or the whole kit</b><span>Prefer not to hunt for parts? We bag every tile and baseplate by colour and post them with a printed guide.</span></div></li>
       </ul>
     </div>
     <div class="stack-imgs">
-      <img src="assets/img/booklet-cover.jpg" alt="Cover of instruction book 2 of 3 for the example cat." loading="lazy" width="1000" height="708">
-      <img src="assets/img/booklet-step.jpg" alt="An instruction page: one layer of the cat, with the parts to add in a callout box." loading="lazy" width="1000" height="708">
+      <img src="assets/img/guide-cover.jpg" alt="The cover page of the build guide, showing the finished portrait." loading="lazy" width="745" height="1053">
+      <img src="assets/img/guide-square.jpg" alt="A guide page: one 16 by 16 square of the portrait with a colour letter on every cell." loading="lazy" width="745" height="1053">
     </div>
   </div>
 </section>
@@ -201,34 +204,34 @@
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Pricing</div>
-      <h2>Preview free. Pay when you want the plans.</h2>
-      <p class="lead">Send your photos and see your cat in bricks at no cost. You only pay to unlock the instruction books and parts list, and that comes off a kit if you order one.</p>
+      <h2>Preview free. Pay when you want the guide.</h2>
+      <p class="lead">One size, one simple price. Send your photo and see your cat in bricks at no cost. You only pay to unlock the build guide and parts list, and that comes off a kit if you order one.</p>
     </div>
     <div class="plans">
       <div class="plan">
         <h3>Preview</h3>
         <div class="price">Free</div>
         <p class="fit">See your cat in bricks before you decide.</p>
-        <ul><li><svg width="16" height="16"><use href="#i-check"/></svg>Upload 1 to 4 photos</li><li><svg width="16" height="16"><use href="#i-check"/></svg>Your cat as a brick model, in three sizes</li><li><svg width="16" height="16"><use href="#i-check"/></svg>Piece count, size and price for each</li></ul>
-        <a class="btn btn-secondary" href="#upload" data-track="pricing_select" data-track-plan="preview-free">Upload cat photos</a>
+        <ul><li><svg width="16" height="16"><use href="#i-check"/></svg>Upload a photo</li><li><svg width="16" height="16"><use href="#i-check"/></svg>Your cat as a 48 &times; 48 brick portrait</li><li><svg width="16" height="16"><use href="#i-check"/></svg>Piece count and price</li></ul>
+        <a class="btn btn-secondary" href="#upload" data-track="pricing_select" data-track-plan="preview-free">Upload a cat photo</a>
       </div>
       <div class="plan featured">
-        <span class="badge">Small, Medium or Large</span>
-        <h3>Instructions &amp; parts list</h3>
-        <div class="price">$9–$79<small>AUD</small></div>
-        <p class="fit">Priced by piece count: the example cat is $12 Small, $34 Medium or $71 Large. Upgrade later for the difference.</p>
-        <ul><li><svg width="16" height="16"><use href="#i-check"/></svg>PDF instruction books, one layer per step</li><li><svg width="16" height="16"><use href="#i-check"/></svg>Full parts list, sorted by colour</li><li><svg width="16" height="16"><use href="#i-check"/></svg>CSV and BrickLink wanted-list exports</li><li><svg width="16" height="16"><use href="#i-check"/></svg>Credited toward a kit if you order one</li></ul>
+        <span class="badge">38 cm square</span>
+        <h3>Build guide &amp; parts list</h3>
+        <div class="price">$9<small>AUD</small></div>
+        <p class="fit">Priced by piece count, from $9. The example cat, at 366 pieces, is $9.</p>
+        <ul><li><svg width="16" height="16"><use href="#i-check"/></svg>PDF build guide, one 16 &times; 16 square per page</li><li><svg width="16" height="16"><use href="#i-check"/></svg>Full parts list, sorted by colour</li><li><svg width="16" height="16"><use href="#i-check"/></svg>CSV and BrickLink wanted-list exports</li><li><svg width="16" height="16"><use href="#i-check"/></svg>Credited toward a kit if you order one</li></ul>
         <a class="btn btn-primary" href="#upload" data-track="pricing_select" data-track-plan="plans">Start with a free preview</a>
       </div>
       <div class="plan">
         <h3>Brick kit</h3>
-        <div class="price">Quoted<small>per cat</small></div>
-        <p class="fit">We source and post every part. The example cat is about $75, $195 or $395 delivered.</p>
-        <ul><li><svg width="16" height="16"><use href="#i-check"/></svg>Every part bagged in build order</li><li><svg width="16" height="16"><use href="#i-check"/></svg>Printed instruction books</li><li><svg width="16" height="16"><use href="#i-check"/></svg>Your plans fee comes off the kit price</li></ul>
+        <div class="price">About $190<small>per portrait</small></div>
+        <p class="fit">We source and post every part. The final price is set by your cat&rsquo;s colours and shown before you pay.</p>
+        <ul><li><svg width="16" height="16"><use href="#i-check"/></svg>Every tile and baseplate, bagged by colour</li><li><svg width="16" height="16"><use href="#i-check"/></svg>Printed build guide</li><li><svg width="16" height="16"><use href="#i-check"/></svg>Your guide fee comes off the kit price</li></ul>
         <a class="btn btn-secondary" href="#upload" data-track="pricing_select" data-track-plan="kit">Get a kit quote</a>
       </div>
     </div>
-    <p class="fine">Prices include GST. Each size’s price is worked out from your cat’s piece count and shown before you pay.</p>
+    <p class="fine">Prices include GST. Kit price includes delivery in Australia and is worked out from your cat&rsquo;s parts list.</p>
   </div>
 </section>
 
@@ -239,7 +242,7 @@
       <div>
         <div class="eyebrow">Gifts</div>
         <h2>Their cat, in bricks</h2>
-        <p>For cat people, new kitten owners, or to remember a much-loved cat. Give a gift card and they send us the photos.</p>
+        <p>For cat people, new kitten owners, or to remember a much-loved cat. Give a gift card and they send us the photo.</p>
         <div class="ctas">
           <button class="btn btn-primary" type="button" data-open="waitlist" data-intent="gift" data-track="gift_card_buy">Buy a gift card</button>
           <button class="btn btn-secondary" type="button" data-open="waitlist" data-intent="gift" data-track="gift_surprise">Order as a surprise</button>
@@ -247,7 +250,7 @@
       </div>
       <div class="gift-card" aria-hidden="true">
         <img src="assets/img/logo-night.svg" alt="">
-        <div><span>Gift card</span><br><b>A cat in bricks</b></div>
+        <div><span>Gift card</span><br><b>A cat portrait</b></div>
         <div class="gc-bricks"><i style="width:90px;background:#F08A24"></i><i style="width:60px;background:#F4F4F4;margin-left:30px"></i><i style="width:76px;background:#6C6E68;margin-left:14px"></i></div>
       </div>
     </div>
@@ -259,13 +262,13 @@
   <div class="wrap">
     <div class="section-head"><div class="eyebrow">Questions</div><h2>Good to know</h2></div>
     <div class="faq">
-      <details><summary>What photos work best?</summary><p>The whole cat in frame, in daylight, against a plain background, all in the same pose. One good front photo is enough to start; adding side and back photos improves the shape and markings.</p></details>
-      <details><summary>My cat won’t sit still. Is that a problem?</summary><p>Different photos can be of slightly different moments, but the pose should be roughly the same. Sitting and loaf poses work best. Sprawled or mid-jump cats are hard to build so they stand up.</p></details>
-      <details><summary>Will it look like my cat?</summary><p>Colours, markings, eyes and ear shape come through, and the bigger the size, the closer the likeness. You see the preview of every size before you pay anything.</p></details>
+      <details><summary>What photo works best?</summary><p>One sharp photo in daylight with your cat&rsquo;s face and chest clearly visible. Head-and-chest shots and sitting poses work well. Dark rooms, flash and glowing eyes don&rsquo;t.</p></details>
+      <details><summary>Will it look like my cat?</summary><p>Think of a classic brick mosaic: your cat&rsquo;s shape, colours and big markings come through, but fine fur and tiny details don&rsquo;t fit on 48 &times; 48 studs. You see the preview before you pay anything.</p></details>
+      <details><summary>Why only one size?</summary><p>We focus on one portrait done well: 48 &times; 48 studs, 38 cm square. It&rsquo;s big enough to recognise your cat and small enough to build in an afternoon. More sizes may come later.</p></details>
       <details><summary>Can I order the parts myself?</summary><p>Yes. The parts list comes as a BrickLink wanted list you can upload and buy from sellers worldwide, and as a CSV for any other store.</p></details>
-      <details><summary>Are these LEGO® bricks?</summary><p>Models are designed for LEGO® bricks and use standard part numbers, so they work with any LEGO® collection. LEGO® is a trademark of the LEGO Group, which does not sponsor or endorse this product.</p></details>
-      <details><summary>Do you do dogs?</summary><p>Not yet, but soon. Leave your email in the contact form and we’ll let you know.</p></details>
-      <details><summary>What happens to my photos?</summary><p>They’re used only to design your model, stored securely and never shared.</p></details>
+      <details><summary>Are these LEGO&reg; bricks?</summary><p>The portrait uses standard LEGO&reg;-compatible tiles and baseplates with common part numbers, so it works with any LEGO&reg; collection. LEGO&reg; is a trademark of the LEGO Group, which does not sponsor or endorse this product.</p></details>
+      <details><summary>Do you do dogs?</summary><p>Not yet, but soon. Leave your email in the contact form and we&rsquo;ll let you know.</p></details>
+      <details><summary>What happens to my photo?</summary><p>It&rsquo;s used only to design your portrait, stored securely and never shared.</p></details>
     </div>
   </div>
 </section>
@@ -285,7 +288,7 @@
       </div>
       <div class="field"><label for="ct-topic">What’s it about?</label>
         <select id="ct-topic" name="topic">
-          <option>A model of my cat</option><option>Dogs and other pets</option><option>Gift cards</option><option>Press or partnerships</option><option>Something else</option>
+          <option>A portrait of my cat</option><option>Dogs and other pets</option><option>Gift cards</option><option>Press or partnerships</option><option>Something else</option>
         </select></div>
       <div class="field"><label for="ct-message">Message</label><textarea id="ct-message" name="message" rows="5" required maxlength="5000"></textarea></div>
       <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -302,7 +305,7 @@
   <div class="wrap final-inner">
     <h2>Send us your cat. We’ll send you the bricks.</h2>
     <div class="hero-ctas" style="margin-top:0">
-      <a class="btn btn-primary" href="#upload" data-track="cta_upload" data-track-position="footer-band"><span class="studs" aria-hidden="true"><i></i><i></i></span>Upload cat photos</a>
+      <a class="btn btn-primary" href="#upload" data-track="cta_upload" data-track-position="footer-band"><span class="studs" aria-hidden="true"><i></i><i></i></span>Upload a cat photo</a>
       <button class="btn btn-secondary" type="button" data-open="login" data-track="login_open" data-track-position="footer-band">Log in</button>
     </div>
   </div>
@@ -314,10 +317,10 @@
     <div class="foot-grid">
       <div class="foot-brand">
         <img src="assets/img/logo-night.svg" alt="Brick My Cat" width="250" height="56">
-        <p>Custom brick models of real cats, designed from your photos.</p>
+        <p>Custom brick portraits of real cats, designed from your photo.</p>
         <a class="coffee-link" href="https://buy.stripe.com/9B6cMX2TT3tPaFi0UcaAw00" rel="noopener" target="_blank" data-track="coffee_click" data-track-position="footer">Buy us a coffee · <span class="mono">$5</span></a>
       </div>
-      <div><h4>Build</h4><ul><li><a href="#upload" data-track="footer_link">Upload cat photos</a></li><li><a href="#example" data-track="footer_link">Example cat</a></li><li><a href="#pricing" data-track="footer_link">Pricing</a></li><li><a href="#gift" data-track="footer_link">Gift cards</a></li></ul></div>
+      <div><h4>Build</h4><ul><li><a href="#upload" data-track="footer_link">Upload a cat photo</a></li><li><a href="#example" data-track="footer_link">Examples</a></li><li><a href="#pricing" data-track="footer_link">Pricing</a></li><li><a href="#gift" data-track="footer_link">Gift cards</a></li></ul></div>
       <div><h4>Company</h4><ul><li><a href="#faq" data-track="footer_link">FAQ</a></li><li><a href="#contact" data-track="footer_link">Contact us</a></li><li><a href="#" data-open="login" data-track="login_open" data-track-position="footer">Log in</a></li></ul></div>
           </div>
     <div class="legal">
@@ -335,7 +338,7 @@
   <form id="project-form" novalidate>
     <button class="x" type="button" aria-label="Close" data-close>×</button>
     <div class="pj-step" data-step="details">
-      <div class="eyebrow">Start your build</div>
+      <div class="eyebrow">Start your portrait</div>
       <h2 id="pj-title">Tell us about your cat</h2>
       <div class="field"><label for="pj-name">Your name</label><input id="pj-name" name="name" autocomplete="name" required maxlength="100"></div>
       <div class="field"><label for="pj-email">Email</label><input id="pj-email" name="email" type="email" autocomplete="email" required maxlength="200" placeholder="you@example.com"></div>
@@ -343,11 +346,10 @@
         <div class="field"><label for="pj-phone">Phone <span class="opt">(optional)</span></label><input id="pj-phone" name="phone" type="tel" autocomplete="tel" maxlength="20"></div>
         <div class="field"><label for="pj-postcode">Postcode <span class="opt">(optional)</span></label><input id="pj-postcode" name="postcode" inputmode="numeric" autocomplete="postal-code" maxlength="4"></div>
       </div>
-      <div class="field"><label for="pj-product">Pose</label>
-        <select id="pj-product" name="product"><option value="as-photographed">As in my photos</option><option value="sitting">Sitting up</option><option value="loaf">Curled up (loaf)</option><option value="unsure">Not sure yet</option></select></div>
-      <div class="field"><label for="pj-notes">Anything we should know? <span class="opt">(optional)</span></label><textarea id="pj-notes" name="notes" rows="3" maxlength="4000" placeholder="Your cat’s name, and anything the photos don’t show, e.g. white socks on the back paws"></textarea></div>
-      <label class="consent"><input type="checkbox" name="consent" id="pj-consent"> <span>These are my photos, or I have permission to use them. I agree to the <a href="/terms/" target="_blank" data-track="footer_legal" data-track-page="terms" data-track-position="upload">terms</a> and <a href="/privacy/" target="_blank" data-track="footer_legal" data-track-page="privacy" data-track-position="upload">privacy policy</a>.</span></label>
-      <button class="btn btn-primary" type="submit" id="pj-submit" data-track="upload_submit_click">Send my photos</button>
+      <input type="hidden" id="pj-product" name="product" value="as-photographed">
+      <div class="field"><label for="pj-notes">Anything we should know? <span class="opt">(optional)</span></label><textarea id="pj-notes" name="notes" rows="3" maxlength="4000" placeholder="Your cat’s name, and anything the photo doesn’t show, e.g. white socks on the back paws"></textarea></div>
+      <label class="consent"><input type="checkbox" name="consent" id="pj-consent"> <span>This is my photo, or I have permission to use them. I agree to the <a href="/terms/" target="_blank" data-track="footer_legal" data-track-page="terms" data-track-position="upload">terms</a> and <a href="/privacy/" target="_blank" data-track="footer_legal" data-track-page="privacy" data-track-position="upload">privacy policy</a>.</span></label>
+      <button class="btn btn-primary" type="submit" id="pj-submit" data-track="upload_submit_click">Send my photo</button>
       <p style="font-size:13px">Your preview is free. You only pay if you want the plans or the bricks.</p>
     </div>
     <div class="pj-step" data-step="progress" hidden>
@@ -358,8 +360,8 @@
     </div>
     <div class="pj-step" data-step="done" hidden>
       <div class="eyebrow">Received</div>
-      <h2>We’ve got your photos</h2>
-      <p>We’ll design your cat in bricks and email <b id="pj-done-email"></b> when your preview is ready, usually within 3 business days.</p>
+      <h2>We’ve got your photo</h2>
+      <p>We’ll design your brick portrait and email <b id="pj-done-email"></b> when your preview is ready, usually within 3 business days.</p>
       <p><b>Your private project link.</b> Save it to check progress any time:</p>
       <div class="linkbox"><input id="pj-link" readonly aria-label="Your project link"><button class="btn btn-secondary btn-sm" type="button" id="pj-copy" data-track="project_link_copy">Copy</button></div>
       <a class="btn btn-primary" id="pj-open" href="#" data-track="project_link_open">Open my project</a>

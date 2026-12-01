@@ -25,6 +25,8 @@ EXCLUDE = {'Trans-Clear', 'Pearl Dark Gray'}          # not offered as mosaic ti
 CANDIDATES = [c for c in P.COLORS if c not in EXCLUDE]
 BASEPLATE = ('3811', 'Baseplate 32 x 32', 32)                      # grey baseplates hold the tiles
 BASE_COLOUR = 'Dark Bluish Gray'
+T_BASEPLATE_G = 115
+DEFAULT_SIZE = 48                                                  # the one size we sell: 48 x 48 studs, 38.4 cm square
 
 
 def arg(name, default=None):
@@ -230,13 +232,15 @@ def guide(grid, inventory, name, out_pdf, bg):
 def main():
     if len(sys.argv) < 3: raise SystemExit(__doc__)
     photo, out = sys.argv[1], sys.argv[2]; os.makedirs(out, exist_ok=True)
-    size = int(arg('--size', 48)); name = arg('--name', 'Your cat'); ncol = int(arg('--colours', 12))
+    size = int(arg('--size', DEFAULT_SIZE)); name = arg('--name', 'Your cat'); ncol = int(arg('--colours', 12))
     grid, bg, keep, src = build(photo, size, ncol, arg('--bg', 'auto'), '--no-cutout' not in sys.argv)
     place, inventory = tiles(grid)
     inventory += baseplates(size)
     est = parts_cost.estimate(inventory)
     json.dump(dict(name=name, kind='mosaic', size=size, background=bg, colours=keep, grid=grid, placements=place, inventory=inventory,
-                   totals=dict(tiles=len(place), cells=size * size, width_mm=size * STUD, parts_cost=est)), open(os.path.join(out, 'mosaic.json'), 'w'), separators=(',', ':'))
+                   totals=dict(tiles=len(place), cells=size * size, width_mm=size * STUD, parts_cost=est,
+                               pieces=sum(i['qty'] for i in inventory), steps=math.ceil(size / 16) ** 2, footprint_mm=[size * STUD, size * STUD],
+                               grams=round(len(place) * 0.35 + sum(i['qty'] for i in inventory if i['part'] == BASEPLATE[0]) * T_BASEPLATE_G))), open(os.path.join(out, 'mosaic.json'), 'w'), separators=(',', ':'))
     render(grid, os.path.join(out, 'preview.png'), round_tiles='--square' not in sys.argv)
     guide(grid, inventory, name, os.path.join(out, 'guide.pdf'), bg)
     os.system('python3 "%s" "%s" "%s" --name "%s" >/dev/null' % (os.path.join(HERE, 'make_bricklink.py'), os.path.join(out, 'mosaic.json'), out, name))
