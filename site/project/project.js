@@ -118,6 +118,7 @@
       $('pj-progress-note').textContent = 'Usually ready within 3 business days. This page checks for updates automatically.';
       pollT = setTimeout(load, 60000);
     }
+    var ef = $('pj-email-form'); ef.hidden = !(pg && !P.has_email);
     var tl = $('timeline'); tl.innerHTML = '';
     STEPS.forEach(function (s, i) {
       var li = el('li', i < rank ? 'done' : i === rank ? 'now' : ''); li.append(el('b', null, s[1]), el('span', null, s[2])); tl.appendChild(li);
@@ -211,6 +212,14 @@
       .then(function (d) { render(d); if (first) { first = false; track('project_view', { outputs: d.outputs.length, has_quote: !!d.project.quote, unlocked: !!d.project.unlocked }); } })
       .catch(function (e) { fail(e.message); });
   }
+  $('pj-email-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = $('pj-email-in').value.trim(), m = $('pj-email-msg');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { m.textContent = 'That email doesn’t look right.'; return; }
+    post('/api/projects/' + encodeURIComponent(ID) + '/email', { k: K, email: v })
+      .then(function () { P.has_email = true; $('pj-email-form').hidden = true; toast('Thanks, we’ll email you when it’s ready.'); track('project_email_added'); },
+            function () { m.textContent = 'Sorry, that didn’t save. Please try again.'; });
+  });
   function fail(msg) { $('pj-loading').hidden = true; var e = $('pj-error'); e.textContent = msg; e.hidden = false; track('project_error', { error: String(msg).slice(0, 80) }); }
   returnFromCheckout().then(load);
 })();

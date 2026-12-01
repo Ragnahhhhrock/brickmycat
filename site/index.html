@@ -147,7 +147,8 @@
         <input id="file-input" type="file" multiple accept=".jpg,.jpeg,.png,.heic,.heif,.webp,image/*" hidden>
         <p class="err" id="upload-err" role="alert" aria-live="polite" hidden></p>
         <ul class="file-list" id="file-list" aria-label="Selected photos"></ul>
-        <button class="btn btn-primary" id="upload-continue" type="button" hidden data-open="project" data-track="upload_continue">Continue to your details</button>
+        <button class="btn btn-primary" id="upload-continue" type="button" hidden data-open="project" data-track="upload_continue">Send my photo</button>
+        <p class="dz-note" id="upload-note" hidden style="font-size:13px">By sending your photo you confirm it’s yours or you have permission to use it, and agree to the <a href="/terms/" target="_blank" data-track="footer_legal" data-track-page="terms" data-track-position="upload">terms</a> and <a href="/privacy/" target="_blank" data-track="footer_legal" data-track-page="privacy" data-track-position="upload">privacy policy</a>.</p>
       </div>
       <div class="accepts">
         <div class="accept"><span class="ic" style="background:#F08A24"><svg width="24" height="24"><use href="#i-photo"/></svg></span><div><h3>Show the whole face</h3><p>Eyes, nose and ears in frame, facing the camera or turned a little. Close-ups and head-and-chest shots work well.</p><div class="fmt">Most important</div></div></div>
@@ -329,17 +330,7 @@
 <dialog class="modal project-modal" id="project" aria-labelledby="pj-title">
   <form id="project-form" novalidate>
     <button class="x" type="button" aria-label="Close" data-close>×</button>
-    <div class="pj-step" data-step="details">
-      <div class="eyebrow">Start your portrait</div>
-      <h2 id="pj-title">Where should we send your preview?</h2>
-      <p id="pj-files-summary" style="font-size:14px"></p>
-      <div class="field"><label for="pj-email">Your email <span class="opt">(optional)</span></label><input id="pj-email" name="email" type="email" autocomplete="email" maxlength="200" placeholder="you@example.com"><p style="font-size:13px;margin:6px 0 0">Only used to tell you when your preview is ready. Skip it and just keep your project link.</p></div>
-      <input type="hidden" id="pj-product" name="product" value="as-photographed">
-      <p style="font-size:13px">By sending your photo you confirm it’s yours or you have permission to use it, and agree to the <a href="/terms/" target="_blank" data-track="footer_legal" data-track-page="terms" data-track-position="upload">terms</a> and <a href="/privacy/" target="_blank" data-track="footer_legal" data-track-page="privacy" data-track-position="upload">privacy policy</a>.</p>
-      <button class="btn btn-primary" type="submit" id="pj-submit" data-track="upload_submit_click">Send my photo</button>
-      <p style="font-size:13px">Your preview is free. You only pay if you want the build guide.</p>
-    </div>
-    <div class="pj-step" data-step="progress" hidden>
+    <div class="pj-step" data-step="progress">
       <h2>Uploading your files</h2>
       <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Upload progress"><span id="pj-bar"></span></div>
       <p id="pj-progress-text">Starting…</p>
@@ -348,8 +339,8 @@
     <div class="pj-step" data-step="done" hidden>
       <div class="eyebrow">Received</div>
       <h2>We’ve got your photo</h2>
-      <p id="pj-done-msg">We’ll design your brick portrait. Your preview is usually ready within 3 business days.</p>
-      <p><b>Your private project link.</b> Save it to check progress any time:</p>
+      <p>We’ll design your brick portrait. Your preview is usually ready within 3 business days.</p>
+      <p><b>Your private project link.</b> Save it. It’s how you get back to your preview, and you can add an email there if you’d like a message when it’s ready.</p>
       <div class="linkbox"><input id="pj-link" readonly aria-label="Your project link"><button class="btn btn-secondary btn-sm" type="button" id="pj-copy" data-track="project_link_copy">Copy</button></div>
       <a class="btn btn-primary" id="pj-open" href="#" data-track="project_link_open">Open my project</a>
     </div>
@@ -397,6 +388,6 @@
 </dialog>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="assets/js/site.js?v=b4c9024d"></script>
+<script src="assets/js/site.js?v=d04e0c82"></script>
 </body>
 </html>

@@ -10,7 +10,7 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/css/site.css?v=15626db6">
-<link rel="stylesheet" href="project.css?v=6219c664">
+<link rel="stylesheet" href="project.css?v=75de6415">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-RSCH9P73X0"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -47,6 +47,11 @@
       <div class="pj-progress-top"><b id="pj-progress-label">Preparing your brick build</b><span id="pj-progress-pct"></span></div>
       <div class="pj-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-labelledby="pj-progress-label"><span id="pj-progress-fill"></span></div>
       <p class="muted small" id="pj-progress-note"></p>
+      <form class="pj-email" id="pj-email-form" hidden novalidate>
+        <label for="pj-email-in">Want an email when it’s ready? <span class="muted">(optional)</span></label>
+        <div class="row"><input id="pj-email-in" type="email" autocomplete="email" maxlength="200" placeholder="you@example.com"><button class="btn btn-secondary btn-sm" type="submit">Email me</button></div>
+        <p class="small" id="pj-email-msg" role="status"></p>
+      </form>
     </section>
 
     <ol class="timeline" id="timeline" aria-label="Progress"></ol>
@@ -116,6 +121,6 @@
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="/assets/js/share.js?v=82c18a50"></script>
-<script src="project.js?v=fc3106cf"></script>
+<script src="project.js?v=bbee03e3"></script>
 </body>
 </html>

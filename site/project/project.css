@@ -91,3 +91,7 @@
 .pj-progress .pj-bar { height: 12px; border-radius: 999px; background: var(--surface-sunk); overflow: hidden; }
 .pj-progress .pj-bar span { display: block; height: 100%; width: 0; background: var(--brand); border-radius: 999px; transition: width .6s ease; }
 .pj-progress p { margin: 10px 0 0; }
+.pj-email { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
+.pj-email label { display: block; font-weight: 600; margin-bottom: 8px; }
+.pj-email .row { display: flex; gap: 8px; }
+.pj-email input { flex: 1; min-width: 0; }

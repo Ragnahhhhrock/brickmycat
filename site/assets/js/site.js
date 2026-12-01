@@ -294,7 +294,7 @@
       li.append(k, nm, sz, rm); list.appendChild(li);
     });
     var p = problems(); if (p || !upErr.textContent || files.length) showUpErr(p);
-    cont.hidden = files.length === 0; cont.disabled = !!p;
+    cont.hidden = files.length === 0; cont.disabled = !!p; var nt = document.getElementById('upload-note'); if (nt) nt.hidden = files.length === 0;
   }
   function showUpErr(msg) { upErr.textContent = msg; upErr.hidden = !msg; }
   // Camera-roll picks can arrive with no extension (the server needs one), so name them from their type.
@@ -336,16 +336,14 @@
   // pricing buttons pick the product, then scroll to the upload area
   document.querySelectorAll('[data-product]').forEach(function (b) { b.addEventListener('click', function () { product = b.dataset.product; }); });
 
+  var pjDetails = null, startedAt = 0;
   var pf = document.getElementById('project-form'), pdlg = document.getElementById('project'), project = null;
   function pjStep(name) { pf.querySelectorAll('.pj-step').forEach(function (s) { s.hidden = s.dataset.step !== name; }); }
   cont.addEventListener('click', function () {
-    var kinds = {}; files.forEach(function (f) { kinds[kind(f)] = (kinds[kind(f)] || 0) + 1; });
-    document.getElementById('pj-files-summary').textContent = files.length + ' file' + (files.length > 1 ? 's' : '') + ' ready (' + fmt(files.reduce(function (s, f) { return s + f.size; }, 0)) + '). Your preview is free.';
-    if (product) document.getElementById('pj-product').value = product;
-    if (!project) pjStep('details');
-    track('upload_details_open', { files: files.length });
+    if (!files.length || cont.disabled) return;
+    pjDetails = { name: '', email: '', phone: '', postcode: '', notes: '', consent: true, product: product || 'as-photographed' };
+    if (!project) upload();
   });
-  function pjFail(msg, code) { var e = pf.querySelector('[data-step=details] .err'); e.textContent = msg; e.hidden = false; track('form_error', { form_id: 'project-form', error: code }); }
   function xhrPut(url, file, onProgress) {
     return new Promise(function (resolve, reject) {
       var x = new XMLHttpRequest(); x.open('PUT', url);
@@ -360,17 +358,6 @@
     return fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || !j.ok) throw new Error(j.error || ('Server error (' + r.status + ')')); return j; }); });
   }
-  var pjDetails = null, startedAt = 0;
-  pf.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var fd = new FormData(pf), d = {};
-    ['name', 'email', 'phone', 'postcode', 'product', 'notes'].forEach(function (k) { d[k] = String(fd.get(k) || '').trim(); });
-    d.consent = true;
-    pf.querySelector('[data-step=details] .err').hidden = true;
-    if (d.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) return pjFail('That email doesn’t look right. Fix it, or leave it blank.', 'invalid_email');
-    if (!files.length) return pjFail('Add at least one file first.', 'no_files');
-    pjDetails = d; upload();
-  });
   function upload() {
     var d = pjDetails, total = files.reduce(function (s, f) { return s + f.size; }, 0), done = 0;
     var bar = document.getElementById('pj-bar'), txt = document.getElementById('pj-progress-text'), pb = bar.parentNode;
@@ -393,15 +380,13 @@
       return seq.then(function () { show('Finishing…'); return postJSON('/api/projects/' + pj.id + '/submit', { k: pj.key }); });
     }).then(function (r) {
       var link = location.origin + '/project/?id=' + project.id + '&k=' + encodeURIComponent(project.key);
-      document.getElementById('pj-done-msg').innerHTML = d.email ? 'We’ll design your brick portrait and email <b></b> when your preview is ready, usually within 3 business days.' : 'We’ll design your brick portrait. <b>Save the link below</b>, because it’s the only way back to your preview, usually ready within 3 business days.';
-      if (d.email) document.querySelector('#pj-done-msg b').textContent = d.email;
       document.getElementById('pj-link').value = link; document.getElementById('pj-open').href = link;
       pjStep('done');
       track('upload_complete', { files: files.length, mb: Math.round(total / 1e5) / 10, product: d.product, seconds: Math.round((Date.now() - startedAt) / 1000) });
       track('generate_lead', { lead_source: 'upload-' + d.product });
       // if the site can't email yet, let us know through the contact form service
       if (!r.notified) fetch('https://formsubmit.co/ajax/contact@brickmycat.com', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ _subject: 'New project: ' + (d.name || d.email) + ' (' + files.length + ' files)', _template: 'table', _captcha: 'false', _replyto: d.email,
+        body: JSON.stringify({ _subject: 'New project ('  + files.length + ' files)', _template: 'table', _captcha: 'false', _replyto: d.email,
           name: d.name, email: d.email, phone: d.phone, postcode: d.postcode, product: d.product, notes: d.notes, files: files.map(function (f) { return f.name; }).join(', '),
           admin: location.origin + '/admin/#project=' + project.id }) }).catch(function () {});
       files = []; render();
@@ -411,15 +396,14 @@
       track('upload_failed', { error: String(err.message).slice(0, 80), stage: project ? 'files' : 'create' });
     });
   }
-  document.getElementById('pj-retry').addEventListener('click', function () { if (project) upload(); else pjStep('details'); });
+  document.getElementById('pj-retry').addEventListener('click', function () { if (project) upload(); else pjStep('progress'); });
   document.getElementById('pj-copy').addEventListener('click', function () {
     var i = document.getElementById('pj-link'); i.select();
     try { navigator.clipboard.writeText(i.value).then(function () { toast('Link copied'); }, function () { document.execCommand('copy'); toast('Link copied'); }); } catch (e) { document.execCommand('copy'); toast('Link copied'); }
   });
   pdlg.addEventListener('close', function () {
     var visible = pf.querySelector('.pj-step:not([hidden])');
-    if (visible && visible.dataset.step === 'details') track('upload_details_abandon', { files: files.length });
-    if (visible && visible.dataset.step === 'done') { project = null; pjStep('details'); pf.reset(); }
+    if (visible && visible.dataset.step === 'done') { project = null; pjStep('progress'); pf.reset(); }
   });
 
   // Theme toggle (footer)
