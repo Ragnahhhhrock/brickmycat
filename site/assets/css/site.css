@@ -360,5 +360,3 @@ p { margin: 0; }
 /* Brick My Cat: still hero image instead of the video */
 .hero-video.hero-photo { aspect-ratio: auto; background: #F4EFE6; box-shadow: none; max-width: 520px; margin-inline: auto; }
 .hero-photo img { display: block; width: 100%; height: auto; }
-.compare-band .section-head { justify-items: center; text-align: center; margin-inline: auto; }
-.compare-band .compare.compare-cat { aspect-ratio: 1016 / 1122; width: 100%; max-width: 520px; margin-inline: auto; background: #F4EFE6; }
