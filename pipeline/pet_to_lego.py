@@ -118,8 +118,10 @@ def voxelise(mesh, height_mm, solid=False):
     sidx = np.argwhere(surf)
     pts = (origin + sidx) * [STUD, STUD, PLATE]                             # back to mm for colour sampling
     names = nearest_colour(surface_colours(m, pts))
+    names = limit_palette(names, SP.get('fur_colours', 4))
     col = {tuple(i): n for i, n in zip(sidx, names)}
     col = despeckle(col)
+    for _ in range(SP.get('smooth_passes', 2)): col = smooth(col)
     # hidden voxels: hollow to a 2-stud shell, colour from the nearest surface voxel (common colours only)
     dist, (ix, iy, iz) = ndimage.distance_transform_edt(~surf, sampling=(STUD, STUD, PLATE), return_indices=True)
     dominant = Counter(c for c in col.values() if c not in P.RARE and c not in ACCENT).most_common(1)
@@ -133,6 +135,31 @@ def voxelise(mesh, height_mm, solid=False):
             if c in P.RARE or c in ACCENT: c = dominant
         vox[(int(i), int(j), int(k))] = c
     return vox
+
+
+def limit_palette(names, k):
+    """Keep only the k most common fur colours (accents for eyes/nose are always kept); every other voxel takes the nearest
+    kept colour. Texture noise then becomes a few clean coats instead of a dozen speckled shades."""
+    keep = [c for c, _ in Counter(n for n in names if n not in ACCENT).most_common(k)]
+    if not keep: return names
+    kl = np.array([PAL_LAB[PALETTE.index(c)] for c in keep])
+    out = []
+    for n in names:
+        if n in keep or n in ACCENT: out.append(n); continue
+        l = PAL_LAB[PALETTE.index(n)]; out.append(keep[int(((kl - l) ** 2).sum(1).argmin())])
+    return out
+
+
+def smooth(col):
+    """Each non-accent surface voxel takes the majority colour of its 3x3x3 neighbourhood (itself included): stripes become
+    clear bands, not salt-and-pepper."""
+    out = dict(col)
+    for (i, j, k), c in col.items():
+        if c in ACCENT: continue
+        nb = [col.get((i + a, j + b, k + d)) for a in (-1, 0, 1) for b in (-1, 0, 1) for d in (-1, 0, 1)]
+        nb = [n for n in nb if n and n not in ACCENT]
+        if nb: out[(i, j, k)] = Counter(nb).most_common(1)[0][0]
+    return out
 
 
 def despeckle(col):
