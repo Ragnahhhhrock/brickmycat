@@ -33,7 +33,7 @@ def cutout(path, key):
     """Remove the background (fal rembg, ~0.1 cent) and put the cat on plain white, so the 3D model is the cat only
     and not the pavement, sofa or garden it was photographed on. Set FAL_NO_CUTOUT=1 to skip."""
     if os.environ.get('FAL_NO_CUTOUT') == '1': return data_uri(path)
-    job = call('POST', QUEUE + 'fal-ai/imageutils/rembg', key, {'image_url': data_uri(path)})
+    job = call('POST', QUEUE + 'fal-ai/birefnet/v2', key, {'image_url': data_uri(path)})
     while True:
         st = call('GET', job['status_url'], key)
         if st['status'] == 'COMPLETED': break
