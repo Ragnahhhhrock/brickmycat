@@ -30,7 +30,7 @@
 <link rel="preload" href="assets/fonts/bricolage-grotesque-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/figtree-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/img/cat-hero.jpg" as="image" fetchpriority="high">
-<link rel="stylesheet" href="assets/css/site.css?v=66dc6c2b">
+<link rel="stylesheet" href="assets/css/site.css?v=945494a0">
 <!-- Analytics: add the Brick My Cat GA4 tag here (site.js sends events to window.gtag when present; see TRACKING.md). -->
 </head>
 <body>
@@ -100,6 +100,20 @@
     <rect x="968" y="8" width="158" height="32" rx="6" fill="#6C6E68"/><rect x="1132" y="8" width="68" height="32" rx="6" fill="#F6D7B3"/>
   </g>
 </svg>
+
+<!-- BEFORE / AFTER -->
+<section class="section compare-band" data-section="compare">
+  <div class="wrap compare-wrap">
+    <div class="section-head"><div class="eyebrow">Same cat</div><h2>Now in bricks</h2><p class="lead">The example ginger tabby, from photo to brick model. Drag to compare.</p></div>
+    <div class="compare compare-cat" style="--pos:50%">
+      <img src="assets/img/cat-photo.jpg" alt="A photo of the example ginger tabby cat." width="1016" height="1122" loading="lazy">
+      <img class="after" src="assets/img/cat-hero.jpg" alt="The same cat rebuilt as a brick model, in the same pose." width="1016" height="1122" loading="lazy">
+      <span class="tag l">Your cat</span><span class="tag r">In bricks</span>
+      <span class="divider"></span><span class="handle" aria-hidden="true"><svg width="24" height="24"><use href="#i-arrows"/></svg></span>
+      <input type="range" min="0" max="100" value="50" aria-label="Drag to compare the cat and its brick model">
+    </div>
+  </div>
+</section>
 
 <!-- EXAMPLE STATS -->
 <section class="stats" data-section="stats" aria-label="Example build">
