@@ -19,7 +19,7 @@ photos → 3D → bricks, driven by a species config so the dog site is a new `s
 ## Pipeline
 
 ```
-pipeline/pet_mesh.py      photos -> model.glb          Meshy Multi-Image to 3D API (MESHY_API_KEY)
+pipeline/pet_mesh_fal.py  photos -> model.glb          fal.ai Trellis (FAL_KEY); pet_mesh.py = Meshy alternative
 pipeline/pet_to_lego.py   model.glb -> lego.json (Large), lego-intermediate.json (Medium), lego-basic.json (Small),
                           tier thumbnails, tiers.json (pieces, parts cost, plans and kit prices)
 pipeline/lego_booklet_render.py   instruction-book images (Blender, `pip install bpy`)
@@ -32,7 +32,7 @@ pipeline/test_pet.py              a procedural sitting tabby for testing without
 ```bash
 pip install bpy trimesh scipy shapely rtree reportlab pillow fonttools brotli cairosvg
 python pipeline/test_pet.py /tmp/cat/model.glb                      # or put 1-4 photos in /tmp/cat/photos/
-MESHY_API_KEY=... scripts/run-job.sh /tmp/cat "" --name "Mittens" --no-publish
+FAL_KEY=... scripts/run-job.sh /tmp/cat "" --name "Mittens" --no-publish
 ```
 
 How `pet_to_lego.py` makes a size: mesh to Z-up and scaled to the size's height → voxelised on the real brick grid

@@ -4,7 +4,7 @@
 #   scripts/run-job.sh jobs/mittens <project-id> [--name "Mittens"] [--species cat] [--notify]
 #
 # jobs/<slug>/ holds photos/*.jpg|png (1-4 photos of the same pet) or a ready model.glb (skips the API).
-# 1. pet_mesh.py      photos -> model.glb            (Meshy Multi-Image to 3D; needs MESHY_API_KEY)
+# 1. pet_mesh_fal.py  photos -> model.glb            (fal.ai Trellis; needs FAL_KEY. MESH_BACKEND=meshy uses pet_mesh.py + MESHY_API_KEY)
 # 2. pet_to_lego.py   model.glb -> lego.json (Large), lego-intermediate.json (Medium), lego-basic.json (Small),
 #                     tier thumbnails and tiers.json (pieces, steps, parts cost, prices)
 # 3. lego_booklet_render.py (bpy) + lego_booklet_pdf.py -> 3 instruction books per size
@@ -23,7 +23,8 @@ mkdir -p "$OUT"
 if [ ! -f "$JOB/model.glb" ]; then
   shopt -s nullglob nocaseglob; PHOTOS=("$JOB"/photos/*.{jpg,jpeg,png,webp}); shopt -u nocaseglob
   [ ${#PHOTOS[@]} -eq 0 ] && { echo "No photos in $JOB/photos and no model.glb"; exit 2; }
-  python3 "$ROOT/pipeline/pet_mesh.py" "$JOB/model.glb" "${PHOTOS[@]:0:4}"
+  if [ "${MESH_BACKEND:-fal}" = meshy ]; then MESH=pet_mesh.py; else MESH=pet_mesh_fal.py; fi
+  python3 "$ROOT/pipeline/$MESH" "$JOB/model.glb" "${PHOTOS[@]:0:4}"
 fi
 python3 "$ROOT/pipeline/pet_to_lego.py" "$JOB/model.glb" "$OUT" --species "$SPECIES" --name "$NAME" | tee "$OUT/build.log"
 BRAND="$(mktemp -d)"; python3 "$ROOT/pipeline/make_brand_dir.py" "$BRAND" >/dev/null

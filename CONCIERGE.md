@@ -11,7 +11,7 @@
 ## 3. Build it
 ```bash
 mkdir -p jobs/<slug>/photos && cp <best photos> jobs/<slug>/photos/
-MESHY_API_KEY=... ADMIN_TOKEN=... scripts/run-job.sh jobs/<slug> <project-id> --name "<cat's name>"
+FAL_KEY=... ADMIN_TOKEN=... scripts/run-job.sh jobs/<slug> <project-id> --name "<cat's name>"
 ```
 This makes the 3D model, all three sizes, the instruction books, the BrickLink lists and uploads them to the project.
 Add `--no-publish` to check the outputs first (`jobs/<slug>/out/`).
