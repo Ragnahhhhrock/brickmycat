@@ -11,7 +11,6 @@ export async function onRequestPost({ request, env }) {
     const d = { name: str(b.name, 100), email: str(b.email, 200), phone: str(b.phone, 20), postcode: str(b.postcode, 4), notes: str(b.notes, 4000), product: str(b.product, 20) };
     d.name = (d.name || '').trim();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email || '')) throw new HttpError(400, 'Enter a valid email address.');
-    if (!b.consent) throw new HttpError(400, 'Please confirm you have permission to use these photos.');
     if (!PRODUCTS[d.product]) d.product = 'unsure';
     const list = Array.isArray(b.files) ? b.files : [];
     if (!list.length) throw new HttpError(400, 'Add at least one plan or photo.');

@@ -365,10 +365,9 @@
     e.preventDefault();
     var fd = new FormData(pf), d = {};
     ['name', 'email', 'phone', 'postcode', 'product', 'notes'].forEach(function (k) { d[k] = String(fd.get(k) || '').trim(); });
-    d.consent = !!fd.get('consent');
+    d.consent = true;
     pf.querySelector('[data-step=details] .err').hidden = true;
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) return pjFail('Enter a valid email address so we can send your preview.', d.email ? 'invalid_email' : 'missing_email');
-    if (!d.consent) return pjFail('Please confirm you have permission to use these photos.', 'missing_consent');
     if (!files.length) return pjFail('Add at least one file first.', 'no_files');
     pjDetails = d; upload();
   });
