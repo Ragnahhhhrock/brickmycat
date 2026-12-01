@@ -29,8 +29,31 @@ def call(method, url, key, body=None):
         raise SystemExit('fal %s %s: %s' % (e.code, url, e.read().decode()[:500]))
 
 
-def payload(model, images):
-    uris = [data_uri(p) for p in images[:4]]
+def cutout(path, key):
+    """Remove the background (fal rembg, ~0.1 cent) and put the cat on plain white, so the 3D model is the cat only
+    and not the pavement, sofa or garden it was photographed on. Set FAL_NO_CUTOUT=1 to skip."""
+    if os.environ.get('FAL_NO_CUTOUT') == '1': return data_uri(path)
+    job = call('POST', QUEUE + 'fal-ai/imageutils/rembg', key, {'image_url': data_uri(path)})
+    while True:
+        st = call('GET', job['status_url'], key)
+        if st['status'] == 'COMPLETED': break
+        time.sleep(2)
+    url = call('GET', job['response_url'], key)['image']['url']
+    import io
+    from PIL import Image
+    raw = urllib.request.urlopen(url, timeout=120).read()
+    im = Image.open(io.BytesIO(raw)).convert('RGBA')
+    box = im.getchannel('A').point(lambda v: 255 if v > 20 else 0).getbbox()
+    if box:                                   # crop tight with a small margin
+        m = int(0.08 * max(box[2] - box[0], box[3] - box[1]))
+        im = im.crop((max(0, box[0] - m), max(0, box[1] - m), min(im.width, box[2] + m), min(im.height, box[3] + m)))
+    bg = Image.new('RGBA', im.size, (255, 255, 255, 255)); bg.alpha_composite(im)
+    buf = io.BytesIO(); bg.convert('RGB').save(buf, 'JPEG', quality=92)
+    return 'data:image/jpeg;base64,' + base64.b64encode(buf.getvalue()).decode()
+
+
+def payload(model, images, key):
+    uris = [cutout(p, key) for p in images[:4]]
     if model == 'trellis':
         return {'image_urls': uris, 'texture_size': 1024, 'mesh_simplify': 0.95}
     if len(uris) < 3: raise SystemExit('hunyuan needs 3 photos: front, back, left')
@@ -43,7 +66,7 @@ def main():
     out, images = sys.argv[1], sys.argv[2:]
     key = os.environ.get('FAL_KEY') or sys.exit('Set FAL_KEY')
     name = os.environ.get('FAL_MODEL', 'trellis'); endpoint = MODELS[name]
-    job = call('POST', QUEUE + endpoint, key, payload(name, images))
+    job = call('POST', QUEUE + endpoint, key, payload(name, images, key))
     print('fal request', job['request_id'])
     t0 = time.time()
     while True:
