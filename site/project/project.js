@@ -44,7 +44,7 @@
       var acts = el('div', 'acts');
       var view = el('a', 'btn btn-secondary', 'Explore in 3D'); view.href = modelUrl(t.id); view.dataset.track = 'project_model_open'; view.dataset.trackTier = t.id;
       if (!t.unlocked) {
-        var buy = el('button', 'btn btn-primary', (t.pay_now < t.plans_price ? 'Upgrade to ' : 'Buy ') + t.title + ' plans · ' + price(t.pay_now));
+        var buy = el('button', 'btn btn-primary', 'Buy build guide · ' + price(t.pay_now));
         buy.type = 'button'; buy.dataset.buy = t.id; buy.dataset.track = 'project_unlock_click'; acts.appendChild(buy);
         if (!unlockViewedTiers[t.id]) { unlockViewedTiers[t.id] = 1; track('project_unlock_view', { value: t.pay_now, currency: 'AUD', tier: t.id }); }
       } else {
@@ -57,7 +57,7 @@
         acts.appendChild(files);
       }
       if (t.kit_price && !reserved) { var ok = el('button', 'btn btn-secondary', 'Order ' + t.title + ' kit'); ok.type = 'button'; ok.dataset.order = t.id; acts.appendChild(ok); }
-      acts.appendChild(view);
+      
       body.appendChild(acts); card.appendChild(body); grid.appendChild(card);
     });
     var rn = $('reserved-note'); rn.hidden = !reserved;

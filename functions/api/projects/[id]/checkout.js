@@ -21,7 +21,7 @@ export async function onRequestPost({ request, env, params }) {
       return json({ ok: true, unlocked: true, price: 0 });
     }
     const page = `${siteUrl(request, env)}/project/?id=${encodeURIComponent(p.id)}&k=${encodeURIComponent(b.k)}`;
-    const name = `${tierTitle(tier)} parts list and instruction plans${had ? ` (upgrade from ${tierTitle(had)})` : ''}`;
+    const name = 'Brick My Cat build guide and parts list';
     const s = await stripe(env, 'checkout/sessions', {
       mode: 'payment',
       success_url: `${page}&session_id={CHECKOUT_SESSION_ID}`,
@@ -38,7 +38,7 @@ export async function onRequestPost({ request, env, params }) {
       'line_items[0][price_data][currency]': UNLOCK.currency,
       'line_items[0][price_data][unit_amount]': String(Math.round(price * 100)),
       'line_items[0][price_data][product_data][name]': name,
-      'line_items[0][price_data][product_data][description]': `${offer.pieces.toLocaleString('en-AU')} pieces${offer.steps ? `, ${offer.steps} build steps` : ''}. Full parts list and PDF instruction books. Credited toward a kit.`
+      'line_items[0][price_data][product_data][description]': `${offer.pieces.toLocaleString('en-AU')} pieces${offer.steps ? `, ${offer.steps} build steps` : ''}. Full parts list (CSV and BrickLink wanted list) and PDF build guide.`
     });
     return json({ ok: true, url: s.url, price });
   } catch (e) { return fail(e); }
