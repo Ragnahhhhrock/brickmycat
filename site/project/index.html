@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Your project · Brick My Cat</title>
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/site.css?v=3667d4df">
+<link rel="stylesheet" href="project.css?v=0b1bf2cc">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-RSCH9P73X0"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  // strip the private key from what Google Analytics sees
+  gtag('config', 'G-RSCH9P73X0', { page_location: location.origin + '/project/', page_title: 'Project page' });
+  try { var t = localStorage.getItem('bk-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand-link" href="/" aria-label="Brick My Cat, home" data-track="nav_logo">
+      <img class="logo-light" src="/assets/img/logo.svg" alt="brick my cat" width="276" height="81">
+      <img class="logo-dark" src="/assets/img/logo-night.svg" alt="" width="276" height="81">
+    </a>
+    <div class="header-actions"><a class="btn btn-quiet btn-sm" href="/#contact" data-track="project_contact">Contact us</a></div>
+  </div>
+</header>
+
+<main id="main" class="wrap pj-page">
+  <div id="pj-loading" class="pj-note">Loading your project…</div>
+  <div id="pj-error" class="pj-note" hidden></div>
+
+  <div id="pj" hidden>
+    <div class="pj-head">
+      <div class="eyebrow" id="pj-product"></div>
+      <h1 id="pj-hello">Your brick model</h1>
+      <p class="lead" id="pj-lead"></p>
+    </div>
+
+    <ol class="timeline" id="timeline" aria-label="Progress"></ol>
+
+    <section class="pj-preview" id="pj-preview" hidden>
+      <div class="gallery" id="gallery"></div>
+      <div class="pj-actions">
+        <a class="btn btn-primary" id="open-model" href="#" hidden data-track="project_model_open"><span class="studs" aria-hidden="true"><i></i><i></i></span>Explore your brick model in 3D</a>
+        <div id="share-box" hidden style="flex-basis:100%"></div>
+        
+      </div>
+    </section>
+
+    <section class="builds" id="builds" hidden aria-labelledby="builds-title">
+      <div class="builds-head">
+        <div class="eyebrow">Choose your build</div>
+        <h2 id="builds-title">Your cat, three sizes</h2>
+        <p class="q-note">Every cat comes in Small, Medium and Large. Bigger sizes have more detail and a closer likeness; smaller ones cost less and build faster. Buy the plans (parts list and PDF instruction books) and build it with your own parts, or order a complete kit. Plans you buy come off a kit, and a bigger build later costs only the difference. Prices are AUD incl. GST.</p>
+      </div>
+      <div class="tier-grid" id="tier-grid"></div>
+      <p class="q-note">Parts prices are estimates for buying every part new at typical BrickLink prices, before postage. Kit prices include parts, bagging, printed books and delivery in Australia.</p>
+      <p class="q-note err" id="u-err" role="alert" hidden></p>
+      <p class="q-note" id="reserved-note" hidden></p>
+    </section>
+
+    <div class="pj-grid">
+      <section class="panel-box">
+        <h2>Messages</h2>
+        <div id="messages" class="messages"></div>
+        <p class="muted small">Questions or changes? Reply to our email if you have questions or changes.</p>
+      </section>
+      <section class="panel-box">
+        <h2>Files you sent</h2>
+        <ul id="uploads" class="uploads"></ul>
+        <p class="muted small">Only you and our designers can see these. We delete them after your model is delivered (see our <a href="/privacy/">privacy policy</a>).</p>
+      </section>
+    </div>
+    <p class="muted small">Keep this page’s link private. Anyone with the link can see your project.</p>
+  </div>
+</main>
+
+<dialog class="modal" id="order-dlg" aria-labelledby="od-title">
+  <form method="dialog" class="od">
+    <button class="x" type="button" aria-label="Close" data-close>×</button>
+    <div data-step="soon">
+      <div class="eyebrow">Almost there</div>
+      <h2 id="od-title">We’re not taking payments just yet</h2>
+      <p>Kits go on sale to our first customers soon, and <b>you haven’t been charged</b>. Reserve your <b id="od-tier"></b> kit and we’ll email you a payment link as soon as it’s ready, at <b id="od-price"></b>.</p>
+      <p class="err" hidden role="alert"></p>
+      <button class="btn btn-primary" type="button" id="reserve-btn">Reserve my kit</button>
+      <button class="btn btn-quiet" type="button" id="decline-btn">No thanks</button>
+    </div>
+    <div data-step="done" hidden>
+      <h2>Reserved</h2>
+      <p>Your kit is reserved as <b id="od-ref"></b>. We’ll email you when kits go on sale.</p>
+      <button class="btn btn-secondary" type="button" data-close>Close</button>
+    </div>
+  </form>
+</dialog>
+
+<footer class="site-footer">
+  <div class="wrap"><div class="legal">
+    <span>© 2026 Brick My Cat. Perth, Western Australia. <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="https://buy.stripe.com/9B6cMX2TT3tPaFi0UcaAw00" rel="noopener" target="_blank" data-track="coffee_click" data-track-position="footer">Buy us a coffee ($5)</a></span>
+    <span>LEGO® is a trademark of the LEGO Group, which does not sponsor, authorise or endorse this website.</span>
+    <span>Another <a href="https://malgordon.com/" rel="noopener" target="_blank">Mal Gordon</a> creation</span>
+  </div></div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/assets/js/share.js?v=82c18a50"></script>
+<script src="project.js?v=283fc11d"></script>
+</body>
+</html>

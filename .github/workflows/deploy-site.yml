@@ -1,0 +1,52 @@
+name: Deploy site to Cloudflare Pages
+
+# Deploys site/ (static files) and functions/ (the /api endpoints) to the Cloudflare Pages project "brickmycat" on every push to main that
+# touches site/, and on demand from the Actions tab.
+# Needs two repository secrets (Settings -> Secrets and variables -> Actions):
+#   CLOUDFLARE_API_TOKEN   token with the "Cloudflare Pages: Edit" permission
+#   CLOUDFLARE_ACCOUNT_ID  your Cloudflare account ID
+# Until both exist the job skips instead of failing.
+
+on:
+  push:
+    branches: [main]
+    paths: ["site/**", "functions/**", "lib/**", ".github/workflows/deploy-site.yml"]
+  pull_request:
+    paths: ["site/**", "functions/**", "lib/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  deployments: write
+  pull-requests: write
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      HAS_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
+    steps:
+      - name: Skip when Cloudflare secrets are not set
+        if: env.HAS_TOKEN != 'true'
+        run: echo "::notice::CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID not set yet - skipping deploy."
+
+      - uses: actions/checkout@v4
+        if: env.HAS_TOKEN == 'true'
+
+      - name: Deploy to Cloudflare Pages
+        if: env.HAS_TOKEN == 'true'
+        id: deploy
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy site --project-name=brickmycat --branch=${{ github.head_ref || github.ref_name }} --commit-dirty=true
+          gitHubToken: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Show URL
+        if: env.HAS_TOKEN == 'true'
+        run: echo "Deployed to ${{ steps.deploy.outputs.deployment-url }}"

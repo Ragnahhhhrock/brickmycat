@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your cat in bricks · Brick My Cat</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+  @font-face { font-family: Bricolage; src: url(/assets/fonts/bricolage-grotesque-latin-800-normal.woff2) format('woff2'); font-weight: 800; }
+  @font-face { font-family: Figtree; src: url(/assets/fonts/figtree-latin-400-normal.woff2) format('woff2'); font-weight: 400; }
+  @font-face { font-family: Figtree; src: url(/assets/fonts/figtree-latin-700-normal.woff2) format('woff2'); font-weight: 700; }
+  :root { --ink: #141A2A; --muted: #5F6877; --bg: #F4EFE6; --card: #fff; --line: #DAD4C8; --acc: #C4502B; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font: 15px/1.45 Figtree, system-ui, sans-serif; }
+  #c { position: fixed; inset: 0; display: block; width: 100%; height: 100%; touch-action: none; }
+  header { position: fixed; top: 0; left: 0; right: 0; display: flex; gap: 12px; align-items: center; padding: 12px 16px; pointer-events: none; }
+  header > * { pointer-events: auto; }
+  header img { height: 34px; }
+  h1 { font: 800 20px Bricolage, system-ui; margin: 0; letter-spacing: -.01em; }
+  .tiers { margin-left: auto; display: flex; gap: 6px; background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 4px; }
+  .tiers button { border: 0; background: none; font: 700 14px Figtree; padding: 6px 14px; border-radius: 999px; cursor: pointer; color: var(--ink); }
+  .tiers button[aria-pressed=true] { background: var(--ink); color: #fff; }
+  .panel { position: fixed; right: 16px; top: 70px; bottom: 96px; width: 300px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px; overflow: auto; }
+  .panel h2 { font: 800 16px Bricolage; margin: 0 0 8px; }
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+  .stats div { background: var(--bg); border-radius: 10px; padding: 8px 10px; }
+  .stats b { display: block; font: 800 18px Bricolage; }
+  .stats span { color: var(--muted); font-size: 12px; }
+  .part { display: flex; gap: 8px; align-items: center; padding: 5px 0; border-top: 1px solid #EEE9E0; font-size: 13px; }
+  .sw { width: 22px; height: 16px; border-radius: 3px; border: 1px solid rgba(0,0,0,.2); flex: none; }
+  .part .t { flex: 1; } .part .t small { color: var(--muted); display: block; }
+  .part .q { font-weight: 700; }
+  .bar { position: fixed; left: 16px; right: 332px; bottom: 16px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px 16px; display: flex; gap: 12px; align-items: center; }
+  .bar input { flex: 1; accent-color: var(--acc); }
+  .bar button { border: 1px solid var(--line); background: var(--bg); border-radius: 10px; font: 700 14px Figtree; padding: 6px 12px; cursor: pointer; }
+  .bar .lbl { min-width: 128px; font-weight: 700; }
+  .msg { position: fixed; inset: 0; display: grid; place-items: center; color: var(--muted); pointer-events: none; }
+  @media (max-width: 760px) { .panel { top: auto; bottom: 86px; left: 16px; right: 16px; width: auto; height: 34vh; } .bar { right: 16px; } h1 { display: none; } }
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="3D brick model. Drag to turn, scroll or pinch to zoom."></canvas>
+<header>
+  <a href="/"><img src="/assets/img/logo.svg" alt="Brick My Cat"></a>
+  <h1 id="title"></h1>
+  <div class="tiers" id="tiers" role="group" aria-label="Size">
+    <button data-tier="basic">Small</button><button data-tier="intermediate">Medium</button><button data-tier="advanced">Large</button>
+  </div>
+</header>
+<aside class="panel" id="panel">
+  <h2>This build</h2>
+  <div class="stats"><div><b id="s-pieces">–</b><span>pieces</span></div><div><b id="s-lots">–</b><span>kinds of part</span></div>
+    <div><b id="s-height">–</b><span>tall</span></div><div><b id="s-steps">–</b><span>layers</span></div></div>
+  <h2>Parts in <span id="p-scope">the whole model</span></h2>
+  <div id="parts"></div>
+</aside>
+<div class="bar">
+  <button id="prev" aria-label="Previous layer">◀</button>
+  <span class="lbl" id="lbl">All layers</span>
+  <input type="range" id="range" min="1" max="1" value="1" aria-label="Build layer">
+  <button id="next" aria-label="Next layer">▶</button>
+</div>
+<div class="msg" id="msg">Loading your cat…</div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(function () {
+  const Q = new URLSearchParams(location.search);
+  const ID = Q.get('id'), K = Q.get('k');
+  let tier = Q.get('tier') || 'advanced';
+  const fname = t => t === 'advanced' ? 'lego.json' : 'lego-' + t + '.json';
+  const url = t => ID ? '/api/projects/' + encodeURIComponent(ID) + '/files/' + fname(t) + '?k=' + encodeURIComponent(K || '')
+                      : '/example/' + fname(t);
+  const PH = 0.4;   // plate height in studs
+
+  const canvas = document.getElementById('c');
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+  renderer.setPixelRatio(Math.min(2, devicePixelRatio));
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  const scene = new THREE.Scene(); scene.background = new THREE.Color('#F4EFE6');
+  const cam = new THREE.PerspectiveCamera(35, 1, 0.1, 2000);
+  const ctl = new THREE.OrbitControls(cam, canvas); ctl.enableDamping = true;
+  scene.add(new THREE.HemisphereLight(0xffffff, 0xb9ad99, 0.9));
+  const sun = new THREE.DirectionalLight(0xffffff, 0.7); sun.position.set(-30, 60, 40); scene.add(sun);
+  function resize() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
+  addEventListener('resize', resize); resize();
+
+  let group = null, data = null, steps = [], meshes = [];
+  const studGeo = new THREE.CylinderGeometry(0.3, 0.3, 0.17, 14);
+  const mats = {};
+  const mat = (hex, fade) => { const k = hex + fade; if (!mats[k]) { const c = new THREE.Color(hex); if (fade) c.lerp(new THREE.Color('#ffffff'), 0.45); mats[k] = new THREE.MeshStandardMaterial({ color: c, roughness: 0.45 }); } return mats[k]; };
+
+  function build(d) {
+    if (group) { scene.remove(group); group.traverse(o => o.geometry && o.geometry !== studGeo && o.geometry.dispose()); }
+    group = new THREE.Group(); meshes = [];
+    const nx = d.size[0], ny = d.size[1];
+    // y up in three.js: x = i, z = j, y = k
+    d.placements.forEach(p => {
+      const g = new THREE.BoxGeometry(p.w - 0.04, p.h * PH - 0.02, p.l - 0.04);
+      const m = new THREE.Mesh(g, mat(d.colours[p.c], false));
+      m.position.set(p.i + p.w / 2 - nx / 2, p.k * PH + p.h * PH / 2, p.j + p.l / 2 - ny / 2);
+      m.userData = p; group.add(m); meshes.push(m);
+      for (let a = 0; a < p.w; a++) for (let b = 0; b < p.l; b++) {
+        const s = new THREE.Mesh(studGeo, m.material); s.position.set(a + 0.5 - p.w / 2, p.h * PH / 2 + 0.085, b + 0.5 - p.l / 2); m.add(s);
+      }
+    });
+    group.rotation.y = Math.PI;   // the pet faces -j; turn it to face the camera
+    scene.add(group);
+    const top = Math.max(...d.placements.map(p => p.k + p.h)) * PH;
+    const r = Math.max(nx, ny, top);
+    ctl.target.set(0, top * 0.45, 0); cam.position.set(r * 0.9, top * 0.8, r * 1.6); ctl.update();
+    steps = d.layers; const rg = document.getElementById('range'); rg.max = steps.length; rg.value = steps.length;
+    const t = d.totals;
+    document.getElementById('s-pieces').textContent = t.pieces.toLocaleString();
+    document.getElementById('s-lots').textContent = t.lots;
+    document.getElementById('s-height').textContent = (t.height_mm / 10).toFixed(0) + ' cm';
+    document.getElementById('s-steps').textContent = steps.length;
+    document.getElementById('title').textContent = d.name || '';
+    setStep(steps.length);
+  }
+
+  function setStep(n) {
+    const k = steps[n - 1], all = n >= steps.length;
+    meshes.forEach(m => {
+      const p = m.userData; m.visible = p.k <= k;
+      const want = mat(data.colours[p.c], !all && p.k < k);
+      if (m.material !== want) { m.material = want; m.children.forEach(s => s.material = want); }
+    });
+    document.getElementById('lbl').textContent = all ? 'All ' + steps.length + ' layers' : 'Layer ' + n + ' of ' + steps.length;
+    document.getElementById('range').value = n;
+    const pl = data.placements.filter(p => all || p.k === k), cnt = {};
+    pl.forEach(p => { const key = p.p + '|' + p.c; (cnt[key] = cnt[key] || { n: p.n, c: p.c, p: p.p, q: 0 }).q++; });
+    document.getElementById('p-scope').textContent = all ? 'the whole model' : 'this layer';
+    const box = document.getElementById('parts'); box.innerHTML = '';
+    Object.values(cnt).sort((a, b) => a.c.localeCompare(b.c) || b.q - a.q).forEach(x => {
+      const r = document.createElement('div'); r.className = 'part';
+      r.innerHTML = '<span class="sw"></span><span class="t"></span><span class="q"></span>';
+      r.children[0].style.background = data.colours[x.c];
+      r.children[1].textContent = x.n; const s = document.createElement('small'); s.textContent = x.p + ' · ' + x.c; r.children[1].appendChild(s);
+      r.children[2].textContent = x.q + '×'; box.appendChild(r);
+    });
+  }
+  document.getElementById('range').addEventListener('input', e => setStep(+e.target.value));
+  document.getElementById('prev').onclick = () => setStep(Math.max(1, +document.getElementById('range').value - 1));
+  document.getElementById('next').onclick = () => setStep(Math.min(steps.length, +document.getElementById('range').value + 1));
+
+  function load(t) {
+    tier = t; document.querySelectorAll('#tiers button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tier === t)));
+    const msg = document.getElementById('msg'); msg.hidden = false; msg.textContent = 'Loading your cat…';
+    fetch(url(t)).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(d => { data = d; build(d); msg.hidden = true; })
+      .catch(() => { msg.textContent = 'This size isn’t ready yet.'; });
+  }
+  document.querySelectorAll('#tiers button').forEach(b => b.onclick = () => load(b.dataset.tier));
+  load(tier);
+  (function loop() { requestAnimationFrame(loop); ctl.update(); renderer.render(scene, cam); })();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+# Generated outputs (rebuild with the pipeline scripts)
+*.blend
+*.blend1
+*.glb
+pipeline/renders/
+pipeline/booklet/
+pipeline/eiffel_booklet/
+pipeline/dist/
+# Customer source files never go in git
+uploads/
+*.dwg
+*.dxf
+# Local
+__pycache__/
+*.pyc
+.DS_Store
+.env
+.env.*
+node_modules/
+.vercel
+.dev.vars
+.wrangler/
+
+# customer files and generated outputs (privacy: delete after delivery)
+jobs/*/out/
+jobs/*/floorplan*
+jobs/*/photos/
+jobs/*/*.meshy.json

@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="/assets/css/site.css">
+<style>
+ html,body{margin:0;height:100%;overflow:hidden;background:#F4EFE6}
+ .end{position:fixed;inset:0;display:grid;place-items:center;text-align:center}
+ .in{display:grid;gap:22px;justify-items:center;transform:translateY(calc((1 - var(--k,1))*24px));opacity:var(--k,1)}
+ .in img{height:64px;width:auto}
+ h1{font:800 64px/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.03em;color:#1F2B45;margin:0}
+ h1 span{color:#C4502B}
+ .url{font:600 20px/1 Figtree,sans-serif;color:#5F6877;letter-spacing:.02em}
+ .bricks{position:fixed;left:0;right:0;bottom:0;height:18px;display:flex}
+ .bricks i{flex:1}
+</style></head><body>
+<div class="end"><div class="in" id="in">
+ <img src="/assets/img/logo.svg" alt="">
+ <h1>Your home, <span>in bricks.</span></h1>
+ <a class="btn btn-primary" style="font-size:20px;min-height:58px;padding-inline:28px"><span class="studs" aria-hidden="true"><i></i><i></i></span>Upload your plans</a>
+ <div class="url">brickifymyhome.com</div>
+</div></div>
+<div class="bricks"><i style="background:#C4502B"></i><i style="background:#E3A73A"></i><i style="background:#5E9A6E"></i><i style="background:#4C8CC4"></i><i style="background:#7C4F8C"></i><i style="background:#EC7A5B"></i><i style="background:#1F2B45"></i></div>
+<script>window.setK = k => document.getElementById('in').style.setProperty('--k', k);</script>
+</body></html>

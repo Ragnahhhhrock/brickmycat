@@ -1,0 +1,24 @@
+{
+  "_about": "Everything species-specific lives here. A dog site is a copy of this file as species/dog.json with its own wording and colours; the engine (pet_mesh.py, pet_to_lego.py, the booklet and parts list) is shared.",
+  "species": "cat",
+  "brand": "Brick My Cat",
+  "site": "brickmycat.com",
+  "email": "contact@brickmycat.com",
+  "tagline": "Your cat, built in bricks.",
+  "default_name": "Your cat",
+  "texture_prompt": "a real domestic cat, natural fur colours and markings, clear eyes",
+  "fur": ["White", "Light Nougat", "Tan", "Dark Tan", "Light Bluish Gray", "Dark Bluish Gray", "Black", "Medium Nougat", "Nougat",
+          "Dark Orange", "Orange", "Bright Light Orange", "Reddish Brown", "Dark Brown"],
+  "accent": ["Yellow", "Lime", "Bright Green", "Medium Azure", "Bright Pink"],
+  "base_colour": "Dark Bluish Gray",
+  "head_from": 0.62,
+  "books": [
+    ["The base", ["Build on a flat table. The base plate joins the paws so your cat stands steady.",
+                  "The side facing you in each picture is your cat's front."]],
+    ["Paws, body and tail", ["Build one layer at a time. New parts are shown in full colour; earlier layers are faded.",
+                             "Hidden parts inside the body use plain colours, so check the colour as well as the size.",
+                             "A few thin columns hold up the belly and chin while you build. Leave them in: they keep the model strong."]],
+    ["Head, ears and face", ["The eyes and nose are small coloured parts: place them exactly where the picture shows.",
+                             "Ears are the last few layers. Press each layer down firmly."]]
+  ]
+}

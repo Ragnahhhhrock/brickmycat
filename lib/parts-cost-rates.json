@@ -1,0 +1,16 @@
+{
+  "_about": "Indicative parts cost, AUD incl. GST, from typical new-part prices on BrickLink (Sep 2026 ballpark). Per piece: base + per_stud x studs, x colour factor. Shared by lib/partsCost.js and pipeline/parts_cost.py. Tune these numbers only.",
+  "currency": "AUD",
+  "kinds": {
+    "Brick":     { "base": 0.06, "per_stud": 0.045 },
+    "Plate":     { "base": 0.04, "per_stud": 0.025 },
+    "Tile":      { "base": 0.06, "per_stud": 0.035 },
+    "Slope":     { "base": 0.08, "per_stud": 0.05 },
+    "Other":     { "base": 0.10, "per_stud": 0.05 }
+  },
+  "special_name_factor": { "without bottom tube": 1.5 },
+  "fixed": { "Baseplate 48 x 48": 28, "Baseplate 32 x 32": 12, "Baseplate 16 x 32": 9 },
+  "colour_factor": { "Dark Tan": 1.35, "Dark Red": 1.35, "Dark Green": 1.35, "Sand Green": 1.5, "Olive Green": 1.5, "Dark Orange": 1.35, "Medium Nougat": 1.35 },
+  "colour_factor_default": 1.0,
+  "range": { "low": 0.8, "high": 1.25, "round_to": 5 }
+}

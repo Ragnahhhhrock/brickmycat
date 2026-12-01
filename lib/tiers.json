@@ -1,0 +1,25 @@
+{
+  "_about": "Sizes offered for every cat. Each size is built straight from the cat's 3D model at its own height (pipeline/cat_to_lego.py), so a bigger cat has more detail, not just bigger parts. Keys stay basic/intermediate/advanced so the shop, pricing and booklet code are shared with brickifymyhome. Shared by the pipeline, lib/pricing.js and the site. AUD incl. GST. Change sizes and prices here only.",
+  "order": ["basic", "intermediate", "advanced"],
+  "tiers": {
+    "basic": {
+      "title": "Small", "height_mm": 120, "build_time": "1–2 hours",
+      "blurb": "A desk-sized cat about 12 cm tall. Chunky and charming: fur colours and markings, simple face.",
+      "kit_fee": 5, "books": 3
+    },
+    "intermediate": {
+      "title": "Medium", "height_mm": 200, "build_time": "4–6 hours",
+      "blurb": "About 20 cm tall. Markings, eyes, nose and ears come through clearly. Our most popular size.",
+      "kit_fee": 25, "books": 8
+    },
+    "advanced": {
+      "title": "Large", "height_mm": 300, "build_time": "10–14 hours",
+      "blurb": "About 30 cm tall, close to life size for a sitting kitten. The most detail and the best likeness.",
+      "kit_fee": 45, "books": 14
+    }
+  },
+  "grams": { "per_piece": 1.15, "baseplate": 115, "packaging": 450 },
+  "shipping_tiers": [[250, 10.2], [500, 11.7], [1000, 16.0], [3000, 20.25], [5000, 24.45], [10000, 48.9], [15000, 73.35]],
+  "_shipping": "Australia Post Parcel Post flat-rate (1 July 2026), max 5 kg per parcel; heavier kits ship as 2-3 parcels.",
+  "round_kit_to": 5
+}

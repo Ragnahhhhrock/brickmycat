@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en-AU" data-variant="a">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Brick My Cat: your cat, built in bricks</title>
+<meta name="description" content="Upload a few photos of your cat. We turn them into a custom brick model with a step-by-step instruction book, a full parts list, and every part delivered to your door if you want it.">
+<link rel="canonical" href="https://brickmycat.com/">
+<meta name="theme-color" content="#F4EFE6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141A2A" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Brick My Cat">
+<meta property="og:url" content="https://brickmycat.com/">
+<meta property="og:title" content="Your cat, in bricks">
+<meta property="og:description" content="Upload a few photos of your cat. We design the model, list every part and ship the bricks to your door.">
+<meta property="og:image" content="https://brickmycat.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A ginger tabby cat built from plastic bricks.">
+<meta property="og:locale" content="en_AU">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Your cat, in bricks">
+<meta name="twitter:description" content="Cat photos in. Instructions, a parts list and every brick out.">
+<meta name="twitter:image" content="https://brickmycat.com/twitter-card.png">
+<link rel="preload" href="assets/fonts/bricolage-grotesque-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/figtree-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/img/cat-hero.jpg" as="image" fetchpriority="high">
+<link rel="stylesheet" href="assets/css/site.css?v=3667d4df">
+<!-- Analytics: add the Brick My Cat GA4 tag here (site.js sends events to window.gtag when present; see TRACKING.md). -->
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-arrows" viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-plan" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 12h7v8M11 4v5M15 12h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-cad" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-photo" viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v13H3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="4" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-survey" viewBox="0 0 24 24"><path d="M4 20l5-15 6 10 5-7M4 20h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+</svg>
+
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand-link" href="#top" aria-label="Brick My Cat, home" data-track="nav_logo">
+      <img class="logo-light" src="assets/img/logo.svg" alt="Brick My Cat" width="250" height="52">
+      <img class="logo-dark" src="assets/img/logo-night.svg" alt="" width="250" height="52">
+    </a>
+    <nav class="main-nav" id="main-nav" aria-label="Main">
+      <a href="#how" data-track="nav_click" data-track-target="how">How it works</a>
+      <a href="#example" data-track="nav_click" data-track-target="example">Example</a>
+      <a href="#pricing" data-track="nav_click" data-track-target="pricing">Pricing</a>
+      <a href="#gift" data-track="nav_click" data-track-target="gift">Gifts</a>
+      <a href="#faq" data-track="nav_click" data-track-target="faq">FAQ</a>
+      <a href="#contact" data-track="nav_click" data-track-target="contact">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button class="btn btn-quiet btn-sm" type="button" data-open="login" data-track="login_open">Log in</button>
+      <a class="btn btn-primary btn-sm" href="#upload" data-track="cta_start_build" data-track-position="header">Start your build</a>
+      <button class="menu-btn" id="menu-btn" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="Menu" data-track="nav_menu"><svg width="22" height="22"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<span id="top"></span>
+
+<!-- HERO -->
+<section class="hero" data-section="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Custom brick models of real cats</div>
+      <h1>Your cat, <span class="accent">in bricks.</span></h1>
+      <p class="lead">Send us a few photos of your cat. We turn them into a brick model with their colours and markings, then give you a step-by-step instruction book and a parts list you can order from. Or we ship every brick to your door.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="#upload" data-track="cta_upload" data-track-position="hero"><span class="studs" aria-hidden="true"><i></i><i></i></span>Upload cat photos</a>
+        <a class="btn btn-secondary" href="/model/" data-track="cta_open_demo" data-track-position="hero">Explore an example in 3D</a>
+      </div>
+      <div class="hero-note"><span>1 to 4 photos</span><span>Preview before you pay</span><span>Small, Medium or Large</span></div>
+    </div>
+    <div>
+      <figure class="hero-video"><img src="assets/img/cat-hero.jpg" alt="A ginger tabby cat with a white chest, green eyes and a pink nose, built from plastic bricks on a grey base." width="1800" height="1300"></figure>
+      <div class="compare-caption"><span>Example: a ginger tabby, Large size</span><a href="/model/" data-track="cta_open_demo" data-track-position="hero-image">Build it layer by layer in 3D</a></div>
+    </div>
+  </div>
+</section>
+
+<svg class="brick-strip" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true">
+  <g>
+    <rect x="0" y="8" width="118" height="32" rx="6" fill="#F08A24"/><rect x="124" y="8" width="70" height="32" rx="6" fill="#1B2A34"/>
+    <rect x="200" y="8" width="158" height="32" rx="6" fill="#A0A5A9"/><rect x="364" y="8" width="70" height="32" rx="6" fill="#F4F4F4"/>
+    <rect x="440" y="8" width="118" height="32" rx="6" fill="#AA7D55"/><rect x="564" y="8" width="198" height="32" rx="6" fill="#B85A12"/>
+    <rect x="768" y="8" width="70" height="32" rx="6" fill="#E89BB8"/><rect x="844" y="8" width="118" height="32" rx="6" fill="#F08A24"/>
+    <rect x="968" y="8" width="158" height="32" rx="6" fill="#6C6E68"/><rect x="1132" y="8" width="68" height="32" rx="6" fill="#F6D7B3"/>
+  </g>
+</svg>
+
+<!-- EXAMPLE STATS -->
+<section class="stats" data-section="stats" aria-label="Example build">
+  <div class="wrap">
+    <div class="stats-row">
+      <div class="stat"><b class="mono">2,828</b><span>pieces in the Large build</span></div>
+      <div class="stat"><b class="mono">31 cm</b><span>tall, sitting on its own base</span></div>
+      <div class="stat"><b class="mono">3</b><span>instruction books, one layer per step</span></div>
+      <div class="stat"><b class="mono">3</b><span>sizes, from about 500 pieces</span></div>
+    </div>
+    <p class="stats-note">The example cat in the picture above.</p>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section" id="how" data-section="how">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">How it works</div>
+      <h2>From cat photos to a finished model in four steps</h2>
+    </div>
+    <ol class="steps">
+      <li class="step"><span class="num">1</span><h3>Send us your cat</h3><p>Upload 1 to 4 photos of your cat in the same pose: front, side and back if you can.</p></li>
+      <li class="step"><span class="num">2</span><h3>We model them in 3D</h3><p>We build a 3D model of your cat from the photos, with their real fur colours and markings.</p></li>
+      <li class="step"><span class="num">3</span><h3>See them in bricks</h3><p>We turn the model into bricks in three sizes. Check the preview, piece count and price before you pay.</p></li>
+      <li class="step"><span class="num">4</span><h3>Build it</h3><p>Download the instruction books and parts list and order the parts yourself, or we send you every brick.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- UPLOAD -->
+<section class="section upload" id="upload" data-section="upload">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Start your build</div>
+      <h2>Upload your cat photos</h2>
+      <p class="lead">The best photos show the whole cat, in good light, against a plain background. A sitting or curled-up loaf pose works best.</p>
+    </div>
+    <div class="upload-grid">
+      <div class="dropzone" id="dropzone">
+        <img class="dz-icon" src="assets/img/mark.svg" alt="" width="110" height="136">
+        <h3>Drop your photos here</h3>
+        <p>JPG, PNG, HEIC or WebP. Up to 12 photos, 50 MB each. Your photos stay private.</p>
+        <label class="btn btn-secondary" for="file-input" data-track="upload_browse">Choose photos</label>
+        <input id="file-input" type="file" multiple accept=".jpg,.jpeg,.png,.heic,.heif,.webp,image/*" hidden>
+        <button class="btn btn-primary" id="upload-continue" type="button" hidden data-open="project" data-track="upload_continue">Continue to your details</button>
+      </div>
+      <div class="accepts">
+        <div class="accept"><span class="ic" style="background:#F08A24"><svg width="24" height="24"><use href="#i-photo"/></svg></span><div><h3>Front</h3><p>Face on, at your cat’s eye level. This one sets the face, eyes and nose.</p><div class="fmt">Most important</div></div></div>
+        <div class="accept"><span class="ic" style="background:#6C6E68"><svg width="24" height="24"><use href="#i-photo"/></svg></span><div><h3>Side</h3><p>The whole cat side-on, tail included, so we get the body shape right.</p><div class="fmt">Recommended</div></div></div>
+        <div class="accept"><span class="ic" style="background:#AA7D55"><svg width="24" height="24"><use href="#i-photo"/></svg></span><div><h3>Three-quarter</h3><p>Halfway between front and side. Helps with ears and markings.</p><div class="fmt">Nice to have</div></div></div>
+        <div class="accept"><span class="ic" style="background:#1B2A34"><svg width="24" height="24"><use href="#i-photo"/></svg></span><div><h3>Back</h3><p>Shows the stripes, patches and tail colour on the back.</p><div class="fmt">Nice to have</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXAMPLE / WHAT YOU GET -->
+<section class="section" id="example" data-section="example">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">See it before you buy it</div>
+      <h2>Three sizes of every cat</h2>
+      <p class="lead">Every cat comes in Small, Medium and Large. Bigger cats aren’t just scaled up: they have more detail, from stripes to the shape of the ears.</p>
+    </div>
+    <div class="features">
+      <article class="feature third"><figure><img src="assets/img/tier-basic.jpg" alt="The example cat as a Small build, about 12 cm tall." loading="lazy" width="1200" height="762"></figure>
+        <div class="body"><h3>Small</h3><p>About 12 cm tall and roughly 500 pieces. Builds in an afternoon.</p></div></article>
+      <article class="feature third"><figure><img src="assets/img/tier-intermediate.jpg" alt="The example cat as a Medium build, about 20 cm tall." loading="lazy" width="1200" height="762"></figure>
+        <div class="body"><h3>Medium</h3><p>About 20 cm tall and roughly 1,400 pieces. Markings, eyes and nose come through clearly.</p></div></article>
+      <article class="feature third"><figure><img src="assets/img/tier-advanced.jpg" alt="The example cat as a Large build, about 30 cm tall." loading="lazy" width="1200" height="762"></figure>
+        <div class="body"><h3>Large</h3><p>About 30 cm tall and roughly 2,800 pieces. The best likeness.</p></div></article>
+    </div>
+    <div class="hero-ctas"><a class="btn btn-primary" href="/model/" data-track="cta_open_demo" data-track-position="example">Open the example cat in 3D</a><span class="form-note">Turn it, switch sizes and step through every layer. Works on phones too.</span></div>
+  </div>
+</section>
+
+<section class="section upload" data-section="box">
+  <div class="wrap box-grid">
+    <div>
+      <div class="eyebrow">What you get</div>
+      <h2 style="font-size:clamp(32px,4.4vw,48px);line-height:1.04;font-weight:800;letter-spacing:-.025em;margin-top:12px">Everything to build your cat</h2>
+      <ul class="box-list">
+        <li><span class="dot" style="background:#F08A24;--dc:#F08A24"></span><div><b>Instruction books (PDF)</b><span>One layer per step, new parts highlighted, with a parts callout on every page.</span></div></li>
+        <li><span class="dot" style="background:#6C6E68;--dc:#6C6E68"></span><div><b>A complete parts list</b><span>Every part with its number, colour and quantity, as a CSV and a BrickLink wanted list you can upload and order from.</span></div></li>
+        <li><span class="dot" style="background:#AA7D55;--dc:#AA7D55"></span><div><b>Built to stand up</b><span>Every part connects to the base, and the inside is hollow where it can be, to save parts.</span></div></li>
+        <li><span class="dot" style="background:#E89BB8;--dc:#E89BB8"></span><div><b>Or the whole kit</b><span>Prefer not to hunt for parts? We bag every brick in build order and post it with printed books.</span></div></li>
+      </ul>
+    </div>
+    <div class="stack-imgs">
+      <img src="assets/img/booklet-cover.jpg" alt="Cover of instruction book 2 of 3 for the example cat." loading="lazy" width="1000" height="708">
+      <img src="assets/img/booklet-step.jpg" alt="An instruction page: one layer of the cat, with the parts to add in a callout box." loading="lazy" width="1000" height="708">
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="section" id="pricing" data-section="pricing">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Pricing</div>
+      <h2>Preview free. Pay when you want the plans.</h2>
+      <p class="lead">Send your photos and see your cat in bricks at no cost. You only pay to unlock the instruction books and parts list, and that comes off a kit if you order one.</p>
+    </div>
+    <div class="plans">
+      <div class="plan">
+        <h3>Preview</h3>
+        <div class="price">Free</div>
+        <p class="fit">See your cat in bricks before you decide.</p>
+        <ul><li><svg width="16" height="16"><use href="#i-check"/></svg>Upload 1 to 4 photos</li><li><svg width="16" height="16"><use href="#i-check"/></svg>Your cat as a brick model, in three sizes</li><li><svg width="16" height="16"><use href="#i-check"/></svg>Piece count, size and price for each</li></ul>
+        <a class="btn btn-secondary" href="#upload" data-track="pricing_select" data-track-plan="preview-free">Upload cat photos</a>
+      </div>
+      <div class="plan featured">
+        <span class="badge">Small, Medium or Large</span>
+        <h3>Instructions &amp; parts list</h3>
+        <div class="price">$9–$79<small>AUD</small></div>
+        <p class="fit">Priced by piece count: the example cat is $12 Small, $34 Medium or $71 Large. Upgrade later for the difference.</p>
+        <ul><li><svg width="16" height="16"><use href="#i-check"/></svg>PDF instruction books, one layer per step</li><li><svg width="16" height="16"><use href="#i-check"/></svg>Full parts list, sorted by colour</li><li><svg width="16" height="16"><use href="#i-check"/></svg>CSV and BrickLink wanted-list exports</li><li><svg width="16" height="16"><use href="#i-check"/></svg>Credited toward a kit if you order one</li></ul>
+        <a class="btn btn-primary" href="#upload" data-track="pricing_select" data-track-plan="plans">Start with a free preview</a>
+      </div>
+      <div class="plan">
+        <h3>Brick kit</h3>
+        <div class="price">Quoted<small>per cat</small></div>
+        <p class="fit">We source and post every part. The example cat is about $75, $195 or $395 delivered.</p>
+        <ul><li><svg width="16" height="16"><use href="#i-check"/></svg>Every part bagged in build order</li><li><svg width="16" height="16"><use href="#i-check"/></svg>Printed instruction books</li><li><svg width="16" height="16"><use href="#i-check"/></svg>Your plans fee comes off the kit price</li></ul>
+        <a class="btn btn-secondary" href="#upload" data-track="pricing_select" data-track-plan="kit">Get a kit quote</a>
+      </div>
+    </div>
+    <p class="fine">Prices include GST. Each size’s price is worked out from your cat’s piece count and shown before you pay.</p>
+  </div>
+</section>
+
+<!-- GIFT -->
+<section class="section upload" id="gift" data-section="gift">
+  <div class="wrap">
+    <div class="gift">
+      <div>
+        <div class="eyebrow">Gifts</div>
+        <h2>Their cat, in bricks</h2>
+        <p>For cat people, new kitten owners, or to remember a much-loved cat. Give a gift card and they send us the photos.</p>
+        <div class="ctas">
+          <button class="btn btn-primary" type="button" data-open="waitlist" data-intent="gift" data-track="gift_card_buy">Buy a gift card</button>
+          <button class="btn btn-secondary" type="button" data-open="waitlist" data-intent="gift" data-track="gift_surprise">Order as a surprise</button>
+        </div>
+      </div>
+      <div class="gift-card" aria-hidden="true">
+        <img src="assets/img/logo-night.svg" alt="">
+        <div><span>Gift card</span><br><b>A cat in bricks</b></div>
+        <div class="gc-bricks"><i style="width:90px;background:#F08A24"></i><i style="width:60px;background:#F4F4F4;margin-left:30px"></i><i style="width:76px;background:#6C6E68;margin-left:14px"></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq" data-section="faq">
+  <div class="wrap">
+    <div class="section-head"><div class="eyebrow">Questions</div><h2>Good to know</h2></div>
+    <div class="faq">
+      <details><summary>What photos work best?</summary><p>The whole cat in frame, in daylight, against a plain background, all in the same pose. One good front photo is enough to start; adding side and back photos improves the shape and markings.</p></details>
+      <details><summary>My cat won’t sit still. Is that a problem?</summary><p>Different photos can be of slightly different moments, but the pose should be roughly the same. Sitting and loaf poses work best. Sprawled or mid-jump cats are hard to build so they stand up.</p></details>
+      <details><summary>Will it look like my cat?</summary><p>Colours, markings, eyes and ear shape come through, and the bigger the size, the closer the likeness. You see the preview of every size before you pay anything.</p></details>
+      <details><summary>Can I order the parts myself?</summary><p>Yes. The parts list comes as a BrickLink wanted list you can upload and buy from sellers worldwide, and as a CSV for any other store.</p></details>
+      <details><summary>Are these LEGO® bricks?</summary><p>Models are designed for LEGO® bricks and use standard part numbers, so they work with any LEGO® collection. LEGO® is a trademark of the LEGO Group, which does not sponsor or endorse this product.</p></details>
+      <details><summary>Do you do dogs?</summary><p>Not yet, but soon. Leave your email in the contact form and we’ll let you know.</p></details>
+      <details><summary>What happens to my photos?</summary><p>They’re used only to design your model, stored securely and never shared.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section upload" id="contact" data-section="contact">
+  <div class="wrap contact-grid">
+    <div class="section-head contact-intro">
+      <div class="eyebrow">Contact</div>
+      <h2>Ask us anything</h2>
+      <p>Questions about your cat, a gift or working with us. We reply within two business days.</p>
+    </div>
+    <form class="contact-form" id="contact-form" novalidate>
+      <div class="field-row">
+        <div class="field"><label for="ct-name">Name</label><input id="ct-name" name="name" autocomplete="name" required maxlength="100"></div>
+        <div class="field"><label for="ct-email">Email</label><input id="ct-email" name="email" type="email" autocomplete="email" required maxlength="200" placeholder="you@example.com"></div>
+      </div>
+      <div class="field"><label for="ct-topic">What’s it about?</label>
+        <select id="ct-topic" name="topic">
+          <option>A model of my cat</option><option>Dogs and other pets</option><option>Gift cards</option><option>Press or partnerships</option><option>Something else</option>
+        </select></div>
+      <div class="field"><label for="ct-message">Message</label><textarea id="ct-message" name="message" rows="5" required maxlength="5000"></textarea></div>
+      <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="contact-actions">
+        <button class="btn btn-primary" type="submit" data-track="contact_submit_click">Send message</button>
+        <span class="form-note">We only use your details to reply. See our <a href="/privacy/" data-track="footer_legal" data-track-page="privacy" data-track-position="contact-form">privacy policy</a>.</span>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="section final" data-section="final-cta">
+  <div class="wrap final-inner">
+    <h2>Send us your cat. We’ll send you the bricks.</h2>
+    <div class="hero-ctas" style="margin-top:0">
+      <a class="btn btn-primary" href="#upload" data-track="cta_upload" data-track-position="footer-band"><span class="studs" aria-hidden="true"><i></i><i></i></span>Upload cat photos</a>
+      <button class="btn btn-secondary" type="button" data-open="login" data-track="login_open" data-track-position="footer-band">Log in</button>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer" data-section="footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <img src="assets/img/logo-night.svg" alt="Brick My Cat" width="250" height="52">
+        <p>Custom brick models of real cats, designed from your photos.</p>
+        <a class="coffee-link" href="https://buy.stripe.com/9B6cMX2TT3tPaFi0UcaAw00" rel="noopener" target="_blank" data-track="coffee_click" data-track-position="footer">Buy us a coffee · <span class="mono">$5</span></a>
+      </div>
+      <div><h4>Build</h4><ul><li><a href="#upload" data-track="footer_link">Upload cat photos</a></li><li><a href="#example" data-track="footer_link">Example cat</a></li><li><a href="#pricing" data-track="footer_link">Pricing</a></li><li><a href="#gift" data-track="footer_link">Gift cards</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="#faq" data-track="footer_link">FAQ</a></li><li><a href="#contact" data-track="footer_link">Contact us</a></li><li><a href="#" data-open="login" data-track="login_open" data-track-position="footer">Log in</a></li></ul></div>
+          </div>
+    <div class="legal">
+      <span>© <span id="year">2026</span> Brick My Cat. ABN [ABN]. Perth, Western Australia.</span>
+      <span>LEGO® is a trademark of the LEGO Group, which does not sponsor, authorise or endorse this website.</span>
+      <span><a href="/privacy/" data-track="footer_legal" data-track-page="privacy">Privacy</a> · <a href="/terms/" data-track="footer_legal" data-track-page="terms">Terms</a></span>
+      <button class="theme-toggle" id="theme-toggle" type="button" data-track="theme_toggle">Dark mode</button>
+      <span>Another <a href="https://malgordon.com/" rel="noopener" target="_blank">Mal Gordon</a> creation</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Start a project (concierge upload) -->
+<dialog class="modal project-modal" id="project" aria-labelledby="pj-title">
+  <form id="project-form" novalidate>
+    <button class="x" type="button" aria-label="Close" data-close>×</button>
+    <div class="pj-step" data-step="details">
+      <div class="eyebrow">Start your build</div>
+      <h2 id="pj-title">Tell us about your cat</h2>
+      <div class="field"><label for="pj-name">Your name</label><input id="pj-name" name="name" autocomplete="name" required maxlength="100"></div>
+      <div class="field"><label for="pj-email">Email</label><input id="pj-email" name="email" type="email" autocomplete="email" required maxlength="200" placeholder="you@example.com"></div>
+      <div class="field-pair">
+        <div class="field"><label for="pj-phone">Phone <span class="opt">(optional)</span></label><input id="pj-phone" name="phone" type="tel" autocomplete="tel" maxlength="20"></div>
+        <div class="field"><label for="pj-postcode">Postcode <span class="opt">(optional)</span></label><input id="pj-postcode" name="postcode" inputmode="numeric" autocomplete="postal-code" maxlength="4"></div>
+      </div>
+      <div class="field"><label for="pj-product">Pose</label>
+        <select id="pj-product" name="product"><option value="as-photographed">As in my photos</option><option value="sitting">Sitting up</option><option value="loaf">Curled up (loaf)</option><option value="unsure">Not sure yet</option></select></div>
+      <div class="field"><label for="pj-notes">Anything we should know? <span class="opt">(optional)</span></label><textarea id="pj-notes" name="notes" rows="3" maxlength="4000" placeholder="Your cat’s name, and anything the photos don’t show, e.g. white socks on the back paws"></textarea></div>
+      <label class="consent"><input type="checkbox" name="consent" id="pj-consent"> <span>These are my photos, or I have permission to use them. I agree to the <a href="/terms/" target="_blank" data-track="footer_legal" data-track-page="terms" data-track-position="upload">terms</a> and <a href="/privacy/" target="_blank" data-track="footer_legal" data-track-page="privacy" data-track-position="upload">privacy policy</a>.</span></label>
+      <button class="btn btn-primary" type="submit" id="pj-submit" data-track="upload_submit_click">Send my photos</button>
+      <p style="font-size:13px">Your preview is free. You only pay if you want the plans or the bricks.</p>
+    </div>
+    <div class="pj-step" data-step="progress" hidden>
+      <h2>Uploading your files</h2>
+      <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Upload progress"><span id="pj-bar"></span></div>
+      <p id="pj-progress-text">Starting…</p>
+      <p style="font-size:13px">Keep this window open until it finishes.</p>
+    </div>
+    <div class="pj-step" data-step="done" hidden>
+      <div class="eyebrow">Received</div>
+      <h2>We’ve got your photos</h2>
+      <p>We’ll design your cat in bricks and email <b id="pj-done-email"></b> when your preview is ready, usually within 3 business days.</p>
+      <p><b>Your private project link.</b> Save it to check progress any time:</p>
+      <div class="linkbox"><input id="pj-link" readonly aria-label="Your project link"><button class="btn btn-secondary btn-sm" type="button" id="pj-copy" data-track="project_link_copy">Copy</button></div>
+      <a class="btn btn-primary" id="pj-open" href="#" data-track="project_link_open">Open my project</a>
+    </div>
+    <div class="pj-step" data-step="error" hidden>
+      <h2>That didn’t upload</h2>
+      <button class="btn btn-primary" type="button" id="pj-retry" data-track="upload_retry">Try again</button>
+      <p style="font-size:13px">Still stuck? Send your files through the <a href="#contact">contact form</a>.</p>
+    </div>
+  </form>
+</dialog>
+
+<!-- Early access (fake-door test) -->
+<dialog class="modal" id="waitlist" aria-labelledby="wl-title">
+  <form id="waitlist-form" method="dialog" novalidate>
+    <button class="x" type="button" aria-label="Close" data-close>×</button>
+    <div class="eyebrow">Early access</div>
+    <h2 id="wl-title">Be one of the first to brick your cat</h2>
+    <p data-intent-text>We’re opening to our first customers soon. Leave your email and we’ll let you know.</p>
+    <input type="hidden" name="intent" value="default">
+    <div class="field"><label for="wl-email">Email</label><input id="wl-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com"></div>
+    <div class="field"><label for="wl-postcode">Postcode <span style="color:var(--ink-muted);font-weight:400">(optional)</span></label><input id="wl-postcode" name="postcode" inputmode="numeric" autocomplete="postal-code" maxlength="4"></div>
+    <p class="err" hidden style="color:var(--danger);font-weight:600">Enter a valid email address.</p>
+    <button class="btn btn-primary" type="submit" data-track="waitlist_submit_click">Join the early-access list</button>
+    <p style="font-size:13px">We’ll only email you about launch. No spam, unsubscribe any time. <a href="/privacy/" data-track="footer_legal" data-track-page="privacy" data-track-position="waitlist">Privacy policy</a>.</p>
+  </form>
+</dialog>
+
+<!-- Log in (not wired yet) -->
+<dialog class="modal" id="login" aria-labelledby="login-title">
+  <form id="login-form" method="dialog" novalidate>
+    <button class="x" type="button" aria-label="Close" data-close>×</button>
+    <h2 id="login-title">Log in</h2>
+    <p>See your cat models, orders and instruction books.</p>
+    <div class="alt">
+      <button class="btn btn-secondary" type="button" data-track="login_provider" data-track-provider="google" data-open="waitlist">Continue with Google</button>
+      <button class="btn btn-secondary" type="button" data-track="login_provider" data-track-provider="apple" data-open="waitlist">Continue with Apple</button>
+    </div>
+    <div class="sep">or</div>
+    <div class="field"><label for="li-email">Email</label><input id="li-email" name="email" type="email" autocomplete="email"></div>
+    <div class="field"><label for="li-pass">Password</label><input id="li-pass" name="password" type="password" autocomplete="current-password"></div>
+    <button class="btn btn-primary" type="submit">Log in</button>
+    <div class="row"><a href="#" data-track="login_forgot" data-open="waitlist">Forgot password?</a><a href="#" data-track="signup_open" data-open="waitlist">Create an account</a></div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="assets/js/site.js?v=3dccd272"></script>
+</body>
+</html>
