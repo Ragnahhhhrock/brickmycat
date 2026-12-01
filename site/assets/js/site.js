@@ -367,7 +367,7 @@
     ['name', 'email', 'phone', 'postcode', 'product', 'notes'].forEach(function (k) { d[k] = String(fd.get(k) || '').trim(); });
     d.consent = true;
     pf.querySelector('[data-step=details] .err').hidden = true;
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) return pjFail('Enter a valid email address so we can send your preview.', d.email ? 'invalid_email' : 'missing_email');
+    if (d.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) return pjFail('That email doesn’t look right. Fix it, or leave it blank.', 'invalid_email');
     if (!files.length) return pjFail('Add at least one file first.', 'no_files');
     pjDetails = d; upload();
   });
@@ -393,7 +393,8 @@
       return seq.then(function () { show('Finishing…'); return postJSON('/api/projects/' + pj.id + '/submit', { k: pj.key }); });
     }).then(function (r) {
       var link = location.origin + '/project/?id=' + project.id + '&k=' + encodeURIComponent(project.key);
-      document.getElementById('pj-done-email').textContent = d.email;
+      document.getElementById('pj-done-msg').innerHTML = d.email ? 'We’ll design your brick portrait and email <b></b> when your preview is ready, usually within 3 business days.' : 'We’ll design your brick portrait. <b>Save the link below</b>, because it’s the only way back to your preview, usually ready within 3 business days.';
+      if (d.email) document.querySelector('#pj-done-msg b').textContent = d.email;
       document.getElementById('pj-link').value = link; document.getElementById('pj-open').href = link;
       pjStep('done');
       track('upload_complete', { files: files.length, mb: Math.round(total / 1e5) / 10, product: d.product, seconds: Math.round((Date.now() - startedAt) / 1000) });

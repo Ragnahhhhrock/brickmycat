@@ -10,7 +10,8 @@ export async function onRequestPost({ request, env }) {
     const b = await body(request), DB = await db(env);
     const d = { name: str(b.name, 100), email: str(b.email, 200), phone: str(b.phone, 20), postcode: str(b.postcode, 4), notes: str(b.notes, 4000), product: str(b.product, 20) };
     d.name = (d.name || '').trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email || '')) throw new HttpError(400, 'Enter a valid email address.');
+    d.email = (d.email || '').trim();
+    if (d.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) throw new HttpError(400, 'Enter a valid email address, or leave it blank.');
     if (!PRODUCTS[d.product]) d.product = 'unsure';
     const list = Array.isArray(b.files) ? b.files : [];
     if (!list.length) throw new HttpError(400, 'Add at least one plan or photo.');
@@ -32,7 +33,7 @@ export async function onRequestPost({ request, env }) {
     const id = 'p' + Date.now().toString(36) + randomKey(4).toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 4);
     const key = randomKey(24), t = now();
     const stmts = [DB.prepare(`INSERT INTO projects (id, key_hash, access_key, created_at, updated_at, status, name, email, phone, postcode, product, notes, file_count, bytes, ip_hash, country)
-      VALUES (?,?,?,?,?, 'uploading', ?,?,?,?,?,?,?,?,?,?)`).bind(id, await sha256(key), key, t, t, d.name, d.email.trim(), d.phone, d.postcode, d.product, d.notes, files.length, total, ipHash, str(request.cf && request.cf.country, 2))];
+      VALUES (?,?,?,?,?, 'uploading', ?,?,?,?,?,?,?,?,?,?)`).bind(id, await sha256(key), key, t, t, d.name, d.email || null, d.phone, d.postcode, d.product, d.notes, files.length, total, ipHash, str(request.cf && request.cf.country, 2))];
     files.forEach((f) => stmts.push(DB.prepare("INSERT INTO project_files (project_id, kind, n, name, size, type, r2_key) VALUES (?, 'upload', ?,?,?,?,?)")
       .bind(id, f.n, f.name, f.size, f.type, `projects/${id}/uploads/${String(f.n).padStart(2, '0')}-${f.name}`)));
     if (d.notes) stmts.push(DB.prepare("INSERT INTO project_messages (project_id, created_at, author, text) VALUES (?,?,?,?)").bind(id, t, 'customer', d.notes));

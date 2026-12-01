@@ -85,3 +85,9 @@
 .tier .files a { font-size: 14px; }
 .tier .row span { min-width: 0; }
 .tier .prices .q-note { text-align: right; margin: -2px 0 0; font-size: 13px; }
+
+.pj-progress { margin: 0 0 24px; padding: 16px 18px; background: var(--surface-raised); border: 1px solid var(--line); border-radius: var(--radius-md, 12px); }
+.pj-progress-top { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.pj-progress .pj-bar { height: 12px; border-radius: 999px; background: var(--surface-sunk); overflow: hidden; }
+.pj-progress .pj-bar span { display: block; height: 100%; width: 0; background: var(--brand); border-radius: 999px; transition: width .6s ease; }
+.pj-progress p { margin: 10px 0 0; }

@@ -97,15 +97,27 @@
     ['shipped', 'On its way', 'Your kit has shipped.']
   ];
   var RANK = { uploading: 0, received: 0, designing: 1, preview: 2, reserved: 3, ordered: 3, shipped: 4, closed: 4 };
+  var pollT;
   function render(d) {
     P = d.project;
     $('pj-loading').hidden = true; $('pj').hidden = false;
     $('pj-product').textContent = (P.product_name || 'Brick model') + ' · started ' + DATE.format(new Date(P.created_at));
-    $('pj-hello').textContent = 'Hi ' + (P.name || '').split(' ')[0] + ', here’s your brick model';
+    var first1 = (P.name || '').split(' ')[0];
+    $('pj-hello').textContent = first1 ? 'Hi ' + first1 + ', here’s your brick model' : 'Here’s your brick model';
     var rank = RANK[P.status] || 0;
-    $('pj-lead').textContent = rank < 2 ? 'We’re designing your model. We’ll email you when your preview is ready, usually within 3 business days.'
+    $('pj-lead').textContent = rank < 2 ? 'We’re designing your model. ' + (P.has_email ? 'We’ll email you when your preview is ready, usually within 3 business days.' : 'Keep this page, it updates by itself when your preview is ready, usually within 3 business days.')
       : rank === 2 ? 'Your preview is ready. Explore it, and tell us if anything needs changing.'
       : rank === 3 ? 'Your kit is reserved. We’ll email you when kits go on sale.' : 'Your kit is on its way. Happy building!';
+    // build progress: shown until the preview is ready. Stage-based (not a made-up timer), refreshes itself every minute.
+    var PROG = { uploading: [10, 'Uploading your photo'], received: [25, 'Photo received, queued for design'], designing: [65, 'Designing your avatar and brick build'] };
+    var pg = PROG[P.status], pbox = $('pj-progress'); pbox.hidden = !pg;
+    clearTimeout(pollT);
+    if (pg) {
+      $('pj-progress-label').textContent = pg[1]; $('pj-progress-pct').textContent = pg[0] + '%';
+      $('pj-progress-fill').style.width = pg[0] + '%'; pbox.querySelector('[role=progressbar]').setAttribute('aria-valuenow', pg[0]);
+      $('pj-progress-note').textContent = 'Usually ready within 3 business days. This page checks for updates automatically.';
+      pollT = setTimeout(load, 60000);
+    }
     var tl = $('timeline'); tl.innerHTML = '';
     STEPS.forEach(function (s, i) {
       var li = el('li', i < rank ? 'done' : i === rank ? 'now' : ''); li.append(el('b', null, s[1]), el('span', null, s[2])); tl.appendChild(li);

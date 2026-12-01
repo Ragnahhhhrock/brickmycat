@@ -9,8 +9,8 @@
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/css/site.css?v=66dc6c2b">
-<link rel="stylesheet" href="project.css?v=0b1bf2cc">
+<link rel="stylesheet" href="/assets/css/site.css?v=15626db6">
+<link rel="stylesheet" href="project.css?v=6219c664">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-RSCH9P73X0"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -42,6 +42,12 @@
       <h1 id="pj-hello">Your brick portrait</h1>
       <p class="lead" id="pj-lead"></p>
     </div>
+
+    <section class="pj-progress" id="pj-progress" hidden aria-live="polite">
+      <div class="pj-progress-top"><b id="pj-progress-label">Preparing your brick build</b><span id="pj-progress-pct"></span></div>
+      <div class="pj-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-labelledby="pj-progress-label"><span id="pj-progress-fill"></span></div>
+      <p class="muted small" id="pj-progress-note"></p>
+    </section>
 
     <ol class="timeline" id="timeline" aria-label="Progress"></ol>
 
@@ -110,6 +116,6 @@
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="/assets/js/share.js?v=82c18a50"></script>
-<script src="project.js?v=a68f621b"></script>
+<script src="project.js?v=fc3106cf"></script>
 </body>
 </html>
