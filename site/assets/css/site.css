@@ -356,3 +356,7 @@ p { margin: 0; }
 .vid-sound[aria-pressed=false] { background: var(--brand); }
 .compare-band .compare-wrap { display: grid; gap: 8px; }
 .compare-band .compare { max-width: 1000px; }
+
+/* Brick My Cat: still hero image instead of the video */
+.hero-video.hero-photo { aspect-ratio: auto; background: #F4EFE6; box-shadow: none; max-width: 520px; margin-inline: auto; }
+.hero-photo img { display: block; width: 100%; height: auto; }

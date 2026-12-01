@@ -1,0 +1,65 @@
+[
+ {
+  "id": "basic",
+  "title": "Small",
+  "blurb": "A desk-sized cat about 12 cm tall. Chunky and charming: fur colours and markings, simple face.",
+  "build_time": "1\u20132 hours",
+  "pieces": 496,
+  "lots": 49,
+  "steps": 37,
+  "size_cm": [
+   10,
+   10
+  ],
+  "height_cm": 12,
+  "scale": "1:1",
+  "grams": 570,
+  "parts_low": 45,
+  "parts_high": 80,
+  "plans_price": 12,
+  "books_price": 3,
+  "kit_price": 75
+ },
+ {
+  "id": "intermediate",
+  "title": "Medium",
+  "blurb": "About 20 cm tall. Markings, eyes, nose and ears come through clearly. Our most popular size.",
+  "build_time": "4\u20136 hours",
+  "pieces": 1368,
+  "lots": 72,
+  "steps": 63,
+  "size_cm": [
+   14,
+   14
+  ],
+  "height_cm": 20,
+  "scale": "1:1",
+  "grams": 1573,
+  "parts_low": 140,
+  "parts_high": 220,
+  "plans_price": 34,
+  "books_price": 8,
+  "kit_price": 195
+ },
+ {
+  "id": "advanced",
+  "title": "Large",
+  "blurb": "About 30 cm tall, close to life size for a sitting kitten. The most detail and the best likeness.",
+  "build_time": "10\u201314 hours",
+  "pieces": 2828,
+  "lots": 90,
+  "steps": 92,
+  "size_cm": [
+   20,
+   21
+  ],
+  "height_cm": 31,
+  "scale": "1:1",
+  "grams": 3252,
+  "parts_low": 310,
+  "parts_high": 490,
+  "plans_price": 71,
+  "books_price": 14,
+  "kit_price": 395
+ }
+]
