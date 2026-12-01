@@ -2,7 +2,7 @@
 Photo of a pet -> flat brick mosaic (2D portrait in real LEGO-compatible tiles), parts list and build guide.
 
     FAL_KEY=... python pet_mosaic.py <photo.jpg> <out_dir> [--size 48] [--name "Mittens"] [--colours 12]
-                                     [--bg auto|<colour name>] [--no-cutout] [--round]
+                                     [--bg auto|<colour name>] [--no-cutout] [--no-avatar] [--style anime|chibi]
 
 Steps: cut the pet out of its background (fal rembg, a fraction of a cent) -> crop square -> shrink to size x size studs
 -> map every cell to the nearest real brick colour (Lab) from the few colours the image really needs -> pack runs of one
@@ -233,6 +233,11 @@ def main():
     if len(sys.argv) < 3: raise SystemExit(__doc__)
     photo, out = sys.argv[1], sys.argv[2]; os.makedirs(out, exist_ok=True)
     size = int(arg('--size', DEFAULT_SIZE)); name = arg('--name', 'Your cat'); ncol = int(arg('--colours', 12))
+    if '--no-avatar' not in sys.argv and os.environ.get('FAL_KEY'):       # photo -> flat anime avatar first: bricks can't hold fur texture, but they hold bold flat shapes
+        import pet_avatar
+        av = os.path.join(out, 'avatar.png'); pet_avatar.avatar(photo, av, arg('--style', 'anime')); photo = av
+        for flag in ('--no-eyes', '--chroma', '--wb'):
+            if flag not in sys.argv: sys.argv += [flag] + (['1'] if flag == '--chroma' else ['0'] if flag == '--wb' else [])
     grid, bg, keep, src = build(photo, size, ncol, arg('--bg', 'auto'), '--no-cutout' not in sys.argv)
     place, inventory = tiles(grid)
     inventory += baseplates(size)
