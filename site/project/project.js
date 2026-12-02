@@ -97,7 +97,29 @@
     ['shipped', 'On its way', 'Your kit has shipped.']
   ];
   var RANK = { uploading: 0, received: 0, designing: 1, preview: 2, reserved: 3, ordered: 3, shipped: 4, closed: 4 };
-  var pollT;
+  var pollT, cdT;
+  // Time estimate: the preview is normally ready about 4 minutes after the photos are submitted (queue + build, ~1 min of it the build itself).
+  var EST_MS = 4 * 60000, LONG_MS = 12 * 60000;
+  function fmt(ms) { var s = Math.max(0, Math.ceil(ms / 1000)); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
+  function stopCountdown() { clearInterval(cdT); }
+  function startCountdown(proj) {
+    stopCountdown();
+    var t0 = new Date(proj.updated_at || proj.created_at).getTime();
+    if (!isFinite(t0) || t0 > Date.now()) t0 = Date.now();
+    var checked = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', second: '2-digit' });
+    var note = $('pj-progress-note'), pct = $('pj-progress-pct'), fill = $('pj-progress-fill');
+    function tick() {
+      var el = Date.now() - t0, left = EST_MS - el, msg;
+      if (proj.status === 'uploading') msg = 'Uploading your photo. Keep this page open until it finishes.';
+      else if (proj.status === 'received' && el > 10 * 60000) msg = 'Your photo is safely received, but the automatic design didn’t start. Our team has it and will finish your preview by hand and email you. You don’t need to resend anything.';
+      else if (left > 0) msg = 'Estimated time remaining: ' + fmt(left) + '. Previews usually take about 4 minutes.';
+      else if (el < LONG_MS) msg = 'Taking a little longer than usual, but it’s still working. Please keep this page open.';
+      else msg = 'This is taking longer than expected (' + Math.round(el / 60000) + ' min). Your photo is safe. If it isn’t ready soon, contact us and we’ll sort it out.';
+      note.textContent = msg + ' Last checked ' + checked + '. This page updates automatically.';
+      if (proj.status === 'designing') { var w = Math.min(95, Math.max(15, 15 + 80 * el / EST_MS)); fill.style.width = w + '%'; pct.textContent = left > 0 ? fmt(left) + ' left' : 'Almost there'; }
+    }
+    tick(); cdT = setInterval(tick, 1000);
+  }
   function render(d) {
     P = d.project;
     $('pj-loading').hidden = true; $('pj').hidden = false;
@@ -115,9 +137,9 @@
     if (pg) {
       $('pj-progress-label').textContent = pg[1]; $('pj-progress-pct').textContent = pg[0] + '%';
       $('pj-progress-fill').style.width = pg[0] + '%'; pbox.querySelector('[role=progressbar]').setAttribute('aria-valuenow', pg[0]);
-      $('pj-progress-note').textContent = 'Usually ready within a few minutes. This page checks for updates automatically.';
       pollT = setTimeout(load, P.status === 'designing' ? 10000 : 30000);
-    }
+      startCountdown(P);
+    } else stopCountdown();
     var ef = $('pj-email-form'); ef.hidden = !(pg && !P.has_email);
     var tl = $('timeline'); tl.innerHTML = '';
     STEPS.forEach(function (s, i) {
