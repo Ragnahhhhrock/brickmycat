@@ -105,18 +105,18 @@
     var first1 = (P.name || '').split(' ')[0];
     $('pj-hello').textContent = first1 ? 'Hi ' + first1 + ', here’s your brick model' : 'Here’s your brick model';
     var rank = RANK[P.status] || 0;
-    $('pj-lead').textContent = rank < 2 ? 'We’re designing your model. ' + (P.has_email ? 'We’ll email you when your preview is ready, usually within 3 business days.' : 'Keep this page, it updates by itself when your preview is ready, usually within 3 business days.')
+    $('pj-lead').textContent = rank < 2 ? 'We’re designing your model. ' + (P.has_email ? 'We’ll email you when your preview is ready, usually within a few minutes.' : 'Keep this page, it updates by itself when your preview is ready, usually within a few minutes.')
       : rank === 2 ? 'Your preview is ready. Explore it, and tell us if anything needs changing.'
       : rank === 3 ? 'Your kit is reserved. We’ll email you when kits go on sale.' : 'Your kit is on its way. Happy building!';
-    // build progress: shown until the preview is ready. Stage-based (not a made-up timer), refreshes itself every minute.
+    // build progress: shown until the preview is ready. Stage-based (not a made-up timer), refreshes itself every few seconds.
     var PROG = { uploading: [10, 'Uploading your photo'], received: [25, 'Photo received, queued for design'], designing: [65, 'Designing your avatar and brick build'] };
     var pg = PROG[P.status], pbox = $('pj-progress'); pbox.hidden = !pg;
     clearTimeout(pollT);
     if (pg) {
       $('pj-progress-label').textContent = pg[1]; $('pj-progress-pct').textContent = pg[0] + '%';
       $('pj-progress-fill').style.width = pg[0] + '%'; pbox.querySelector('[role=progressbar]').setAttribute('aria-valuenow', pg[0]);
-      $('pj-progress-note').textContent = 'Usually ready within 3 business days. This page checks for updates automatically.';
-      pollT = setTimeout(load, 60000);
+      $('pj-progress-note').textContent = 'Usually ready within a few minutes. This page checks for updates automatically.';
+      pollT = setTimeout(load, P.status === 'designing' ? 10000 : 30000);
     }
     var ef = $('pj-email-form'); ef.hidden = !(pg && !P.has_email);
     var tl = $('timeline'); tl.innerHTML = '';

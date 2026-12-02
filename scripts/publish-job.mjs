@@ -2,7 +2,7 @@
 // Upload a job's outputs to a customer project and mark the preview ready.
 //
 //   ADMIN_TOKEN=... node scripts/publish-job.mjs <out_dir> --project <id> [--base https://brickmycat.com]
-//                    [--title "75 Dundas Road, Inglewood"] [--status preview] [--notify] [--message "text"] [--dry-run]
+//                    [--title "75 Dundas Road, Inglewood"] [--status preview | --keep-status] [--notify] [--message "text"] [--dry-run]
 //   node scripts/publish-job.mjs --list                # find a project id (needs ADMIN_TOKEN)
 //
 // Uploads: lego.json (the Advanced 3D model), lego-intermediate.json and lego-basic.json (the simpler builds from
@@ -69,7 +69,7 @@ for (const [name, path] of files) {
 }
 const res = await api(`/api/admin/projects/${encodeURIComponent(project)}`, {
   method: 'PATCH', headers: { 'Content-Type': 'application/json' },
-  body: JSON.stringify({ status: flag('status', 'preview'), title: flag('title', undefined) === true ? undefined : flag('title', undefined), pieces: t.pieces, parts_cost: t.parts_cost, notify: !!flag('notify', false), message: flag('message', undefined) === true ? undefined : flag('message', undefined) })
+  body: JSON.stringify({ status: flag('keep-status', false) ? undefined : flag('status', 'preview'), title: flag('title', undefined) === true ? undefined : flag('title', undefined), pieces: t.pieces, parts_cost: t.parts_cost, notify: !!flag('notify', false), message: flag('message', undefined) === true ? undefined : flag('message', undefined) })
 });
 console.log('Shareable link (public, view-only 3D model):', res.share_link);
 console.log('Customer page (private):', res.link, res.emailed ? '(customer emailed)' : '(not emailed; add --notify)');

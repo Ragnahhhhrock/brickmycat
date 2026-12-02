@@ -126,11 +126,11 @@ def build(adv, tier, r):
 # ------------------------------------------------------------------ prices (same maths as lib/pricing.js)
 def pricing():
     js = open(os.path.join(ROOT, 'lib', 'pricing.js')).read()
-    return {k: float(re.search(k + r':\s*([\d.]+)', js).group(1)) for k in ('rate', 'min', 'max')}
+    return {'flat': float(re.search(r'UNLOCK\s*=\s*\{[^}]*flat:\s*([\d.]+)', js).group(1))}
 
 
 def plans_price(pieces, u):
-    return int(min(u['max'], max(u['min'], round(pieces * u['rate']))))
+    return int(u['flat'])        # one price for every portrait: lib/pricing.js UNLOCK.flat
 
 
 def shipping(grams):
