@@ -1,0 +1,13 @@
+{
+  "_note": "PLACEHOLDER catalogue for the prototype. Names and colours are illustrative, not real LEGO set data. Replace with an import from the Rebrickable API (set number, name, image, per-colour part counts -> colours[].share) before launch.",
+  "sets": [
+    { "id": "sample-01", "name": "Sample set: Ginger tabby", "pattern": "striped", "colours": [ { "name": "Orange", "share": 0.5 }, { "name": "Light Nougat", "share": 0.2 }, { "name": "Dark Orange", "share": 0.2 }, { "name": "White", "share": 0.1 } ] },
+    { "id": "sample-02", "name": "Sample set: Midnight cat", "pattern": "solid", "colours": [ { "name": "Black", "share": 0.85 }, { "name": "Dark Bluish Gray", "share": 0.1 }, { "name": "White", "share": 0.05 } ] },
+    { "id": "sample-03", "name": "Sample set: Snowball", "pattern": "solid", "colours": [ { "name": "White", "share": 0.8 }, { "name": "Light Bluish Gray", "share": 0.15 }, { "name": "Light Nougat", "share": 0.05 } ] },
+    { "id": "sample-04", "name": "Sample set: Grey tabby", "pattern": "striped", "colours": [ { "name": "Light Bluish Gray", "share": 0.45 }, { "name": "Dark Bluish Gray", "share": 0.35 }, { "name": "White", "share": 0.2 } ] },
+    { "id": "sample-05", "name": "Sample set: Tuxedo", "pattern": "patched", "colours": [ { "name": "Black", "share": 0.6 }, { "name": "White", "share": 0.4 } ] },
+    { "id": "sample-06", "name": "Sample set: Brown tabby", "pattern": "striped", "colours": [ { "name": "Medium Nougat", "share": 0.4 }, { "name": "Reddish Brown", "share": 0.3 }, { "name": "Tan", "share": 0.2 }, { "name": "Dark Brown", "share": 0.1 } ] },
+    { "id": "sample-07", "name": "Sample set: Calico", "pattern": "patched", "colours": [ { "name": "White", "share": 0.5 }, { "name": "Orange", "share": 0.25 }, { "name": "Black", "share": 0.25 } ] },
+    { "id": "sample-08", "name": "Sample set: Siamese", "pattern": "patched", "colours": [ { "name": "Light Nougat", "share": 0.55 }, { "name": "Dark Brown", "share": 0.3 }, { "name": "Tan", "share": 0.15 } ] }
+  ]
+}

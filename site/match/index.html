@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Find your cat's LEGO match | Brick My Cat</title>
+<meta name="description" content="Upload photos of your cats and we'll match each one to the LEGO set closest to their coat colours and pattern.">
+<meta name="theme-color" content="#ffd23f">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--sun:#ffd23f;--ink:#1d1d1f;--red:#d62839;--sky:#4cc9f0;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sun);color:var(--ink);font:500 16px/1.4 Nunito,system-ui,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+main{max-width:480px;margin:0 auto;padding:20px 16px 48px}
+h1,h2,h3{font-family:Fredoka,system-ui,sans-serif;margin:0}
+h1{font-size:2rem;line-height:1.1}
+p.lead{margin:8px 0 20px}
+.btn{display:block;width:100%;min-height:52px;border:0;border-radius:14px;background:var(--red);color:#fff;font:700 1.1rem Fredoka,system-ui,sans-serif;box-shadow:0 5px 0 #8f1a26;cursor:pointer;text-align:center;padding:14px}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #8f1a26}
+.btn[disabled]{opacity:.5}
+.btn.alt{background:#fff;color:var(--ink);box-shadow:0 5px 0 var(--ink);margin-top:14px}
+.card{background:var(--card);border:3px solid var(--ink);border-radius:18px;padding:14px;margin-top:16px}
+.cat{display:flex;gap:12px;align-items:center}
+.cat img{width:84px;height:84px;object-fit:cover;border-radius:12px;border:3px solid var(--ink)}
+.cat input{font:700 1.1rem Fredoka,system-ui;border:2px solid var(--ink);border-radius:10px;padding:8px;width:100%;min-width:0}
+.chips{display:flex;height:18px;border-radius:9px;overflow:hidden;border:2px solid var(--ink);margin:12px 0 4px}
+.chips i{display:block}
+.legend{font-size:.85rem;display:flex;flex-wrap:wrap;gap:4px 12px}
+.legend b{display:inline-block;width:10px;height:10px;border:1px solid var(--ink);border-radius:2px;margin-right:4px}
+.pill{display:inline-block;background:var(--sky);border:2px solid var(--ink);border-radius:99px;padding:1px 10px;font-weight:700;font-size:.85rem}
+.match{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-top:2px dashed #ccc}
+.match:first-of-type{border-top:0}
+.match.top{font-size:1.05rem}
+.score{font:700 1.4rem Fredoka,system-ui;color:var(--red)}
+.mini{display:flex;margin-top:4px}.mini b{width:14px;height:14px;border:1px solid var(--ink);margin-right:2px;border-radius:3px}
+.note{font-size:.8rem;opacity:.75;margin-top:24px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<main>
+  <h1>Which LEGO set is your cat?</h1>
+  <p class="lead">Add a photo of each cat. We'll read their coat colours and pattern and find the closest set.</p>
+
+  <input id="file" type="file" accept="image/*" multiple class="hidden">
+  <button class="btn" id="pick">Add cat photos</button>
+  <div id="cats"></div>
+  <button class="btn alt hidden" id="go">Find matches</button>
+
+  <p class="note">Photos are analysed on your device and are not uploaded. Set data in this preview is sample data.</p>
+</main>
+<script src="match.js"></script>
+<script>
+(function () {
+  var file = document.getElementById('file'), cats = document.getElementById('cats'),
+      go = document.getElementById('go'), pick = document.getElementById('pick');
+  var entries = [], sets = null;
+
+  pick.onclick = function () { file.click(); };
+  file.onchange = function () {
+    Array.prototype.forEach.call(file.files, function (f) {
+      entries.push({ file: f, url: URL.createObjectURL(f), name: 'Cat ' + (entries.length + 1) });
+    });
+    file.value = ''; render();
+  };
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  function render() {
+    cats.innerHTML = '';
+    entries.forEach(function (e, i) {
+      var d = document.createElement('div'); d.className = 'card';
+      d.innerHTML = '<div class="cat"><img alt="" src="' + e.url + '"><input aria-label="Cat name" value="' + esc(e.name) + '"></div><div class="res"></div>';
+      d.querySelector('input').oninput = function (ev) { e.name = ev.target.value; };
+      e.el = d.querySelector('.res'); cats.appendChild(d);
+    });
+    go.classList.toggle('hidden', !entries.length);
+  }
+
+  function pixelsOf(url) {
+    return new Promise(function (ok, bad) {
+      var img = new Image();
+      img.onload = function () {
+        var S = 64, c = document.createElement('canvas'); c.width = c.height = S;
+        var ctx = c.getContext('2d', { willReadFrequently: true });
+        // centre crop to a square
+        var m = Math.min(img.width, img.height), sx = (img.width - m) / 2, sy = (img.height - m) / 2;
+        ctx.drawImage(img, sx, sy, m, m, 0, 0, S, S);
+        ok({ data: ctx.getImageData(0, 0, S, S).data, w: S, h: S });
+      };
+      img.onerror = bad; img.src = url;
+    });
+  }
+
+  go.onclick = function () {
+    go.disabled = true; go.textContent = 'Matching…';
+    (sets ? Promise.resolve(sets) : fetch('sets.json').then(function (r) { return r.json(); }).then(function (j) { return (sets = j.sets); }))
+      .then(function (S) {
+        return Promise.all(entries.map(function (e) {
+          return pixelsOf(e.url).then(function (p) {
+            var coat = CatMatch.analyseCoat(p.data, p.w, p.h), top = CatMatch.matchSets(coat, S, 3);
+            e.el.innerHTML = show(coat, top);
+          });
+        }));
+      })
+      .catch(function () { alert('Sorry, something went wrong reading those photos.'); })
+      .then(function () { go.disabled = false; go.textContent = 'Match again'; });
+  };
+
+  function show(coat, top) {
+    var bar = coat.colours.map(function (c) { return '<i style="width:' + (c.share * 100) + '%;background:' + c.hex + '"></i>'; }).join('');
+    var leg = coat.colours.map(function (c) { return '<span><b style="background:' + c.hex + '"></b>' + esc(c.name) + ' ' + Math.round(c.share * 100) + '%</span>'; }).join('');
+    var rows = top.map(function (m, i) {
+      var sw = m.set.colours.map(function (c) { var p = CatMatch.PALETTE.filter(function (q) { return q.name === c.name; })[0]; return '<b style="background:' + p.hex + '"></b>'; }).join('');
+      return '<div class="match' + (i ? '' : ' top') + '"><div><div>' + (i ? '' : '★ ') + esc(m.set.name) + '</div><div class="mini">' + sw + '</div></div><div class="score">' + m.score + '%</div></div>';
+    }).join('');
+    return '<div class="chips">' + bar + '</div><div class="legend">' + leg + '</div><p><span class="pill">' + coat.pattern + ' coat</span></p>' + rows;
+  }
+})();
+</script>
+</body>
+</html>
